@@ -13,9 +13,9 @@
 | **Upstream Repository** | https://github.com/mighty840/kitchenasty |
 | **License** | MIT (`LICENSE`) |
 | **Exact Upstream Baseline Commit** | `d6af7237e9569ebeab19ccab375362f9d144e25e` (`chore: release 0.3.2 (#63)`) |
-| **Team `main` HEAD (Latest Verified)** | `50840139811b5e2cbc3047dd8a1d02285abfb260` (`Merge pull request #38`) |
+| **Team `main` HEAD (Latest Verified)** | `d2b85bbeab997c4875861ed7930826e8f5cbcd1f` (`Merge pull request #43`) |
 | **Historical `main` Pre-Integration** | `9b4ff76b113878d754cfd73e1b5ef04e08cbf9f1` (`Merge pull request #28`) |
-| **Latest Member 1 Quality Gates Run** | https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830 |
+| **Latest Member 1 Quality Gates Run** | https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46165315180 |
 
 ---
 

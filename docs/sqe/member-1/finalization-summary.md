@@ -1,8 +1,8 @@
 # Member 1 SQE Audit Reconciliation & Handoff
 
 **Prepared for:** Team Final Submission & Member 1 Viva Defense  
-**Latest Verified Main Commit:** `50840139811b5e2cbc3047dd8a1d02285abfb260` (PR #38 merged)  
-**Latest Member 1 Quality Gates Run:** [Run `46139889830`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830)  
+**Latest Verified Main Commit:** `d2b85bbeab997c4875861ed7930826e8f5cbcd1f` (PR #43 merged)  
+**Latest Member 1 Quality Gates Run:** [Run `46165315180`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46165315180) (and [Run `46139889830`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830) at `5084013`)  
 **Date:** 28 November 2026
 
 ---
@@ -22,15 +22,15 @@
    - **Latest `main` (`5084013`) Verification ([Run `46139889830`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830)):** **124/124** Member 1 white-box tests passing, **100%** in all four coverage metrics, **71.24%** Stryker mutation score (705 killed, 285 survived, 1 timeout / 991 mutants; saved in `reports/mutation/main-5084013/`), both custom mutations (CM-A, CM-B) killed, Sonar Quality Gate **PASSED**, General CI and Mobile Builds **PASSED**.
    - **Historical `9b4ff76` Baseline:** 57/59 tests, 65.47% mutation score (363 killed, 192 survived, 1 timeout, 0 errors; preserved in `reports/mutation/final-56-tests/`).
 
-3. **CI & Ruleset Enforcement Recommendation (Ruleset `28089176`):**
-   - Active repository ruleset `28089176` (`https://github.com/fizzaniaz17-arch/kitchen-nasty/rules/28089176`) currently requires **`Member 1 / Required`** (which enforces `100% Coverage`, `Mutation 60%`, `Custom Mutations`, and `Sonar Quality Gate`).
-   - **Recommended Owner Approval:** Add `Member 2 / Reservation API (PostgreSQL)`, `Lint`, `Unit Tests`, `Integration Tests`, `E2E Tests`, `Security Audit`, `Build`, and `SonarCloud Code Analysis` to `required_status_checks` on `main` so all CI, Member 1, and Member 2 gates independently block unverified merges.
+3. **CI & Ruleset Enforcement Status (Ruleset `28089176` — Active):**
+   - Active repository ruleset `28089176` (`https://github.com/fizzaniaz17-arch/kitchen-nasty/rules/28089176`) now enforces all **9 required status checks** on `main` PRs: `Member 1 / Required`, `Member 2 / Reservation API (PostgreSQL)`, `Lint`, `Unit Tests`, `Integration Tests`, `E2E Tests`, `Security Audit`, `Build`, and `SonarCloud Code Analysis`.
+   - Deferred shared CI limitation: `.github/workflows/ci.yml` line 126 retains `npm audit --audit-level=high || true` (deferred for Member 3 coordination). Deployment workflow `.github/workflows/demo.yml` triggers on `v*` tags without `CI`/`Member 1 / Required` dependencies (production release remains **HOLD**).
 
-4. **Cyclomatic Complexity Comparison:**
-   - **Manual CFG:** Evaluated for `updateReservation` function. Graph has 19 nodes, 26 edges, 1 connected component:
+4. **Cyclomatic Complexity Comparison (Resolved in PR #43):**
+   - **Manual CFG:** Evaluated for historical `updateReservation` (`03d977c`). Graph has 19 nodes, 26 edges, 1 connected component:
      $$V(G) = E - N + 2P = 26 - 19 + 2(1) = 9$$
-     Corresponding to 8 explicit decision points plus formula baseline.
-   - **SonarQube Metric Status:** While SonarCloud quality gates pass on PRs and `main`, querying the individual function-level complexity via the SonarCloud API returned **HTTP 403 Forbidden** due to Browse credential scoping. The manual CFG calculation stands as the verified primary evidence.
+     Corresponding to 8 explicit binary decisions plus formula baseline.
+   - **SonarCloud Tool Measurement:** Analysis `1fe23821-012b-45d6-8962-dba9bd8c59d9` ([run `46163492454`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46163492454)) on `updateReservation.ts` (`03d977c`, default `master` branch, Public scratch project) returned **Cyclomatic Complexity = 9** and **Cognitive Complexity = 8** (`docs/sqe/member-1/evidence/sonar-scratch-measures-final.json`, `screenshots/sonar-scratch-complexity-9.png`) — **0 difference** vs. manual CFG `V(G) = 9`. Earlier HTTP 403/404 Free-plan non-main-branch errors are preserved strictly as historical context.
 
 ---
 
