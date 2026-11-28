@@ -1,0 +1,25 @@
+﻿{
+    "component":  {
+                      "id":  "AaIi6nlXZBnSETEhpQ_G",
+                      "key":  "fizzaniaz17-arch_kitchen-nasty-update-reservation-scratch:updateReservation.ts",
+                      "name":  "updateReservation.ts",
+                      "qualifier":  "FIL",
+                      "path":  "updateReservation.ts",
+                      "language":  "ts",
+                      "measures":  [
+                                       {
+                                           "metric":  "complexity",
+                                           "value":  "9"
+                                       },
+                                       {
+                                           "metric":  "cognitive_complexity",
+                                           "value":  "8",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "ncloc",
+                                           "value":  "30"
+                                       }
+                                   ]
+                  }
+}
