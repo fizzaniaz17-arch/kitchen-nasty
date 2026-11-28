@@ -23,6 +23,11 @@
 - **Deviations Encountered:** General CI failed on 4 Playwright storefront tests due to `/api/auth/me` mock shape mismatch. SonarCloud quality gate failed on PR #14 (Security Rating C) due to hardcoded credential regex and unhandled `npx` script risks.
 - **Control Actions Taken:** Corrected Member 1 Playwright mock to match `AuthContext` (`{ customer }`), restoring 10/10 browser tests to green. Remediated YAML credential naming (`MEMBER2_DB_SECRET`) and unhandled promises, returning SonarCloud gate to **Rating A**.
 
+### Week 4: Final Integration, Issue #25/#18 Hardening & Quality Gate Sign-Off (`main` `5084013`)
+- **Milestones:** Integrated Member 1 white-box updates (`124/124` tests, **100%** all 4 coverage metrics, **71.24%** Stryker score [705 killed, 285 survived, 1 timeout / 991 total]) with Member 2's PostgreSQL fixes (`485/485` API tests, `305/305` generated cases, `7/7` generator checks, `10/10` local Playwright) through PR #32–#38.
+- **Deviations Encountered:** SonarCloud reliability gate initially flagged `typescript:S2871` and two Oracle `plsql:CharVarchar` false positives on the PostgreSQL idempotency migration.
+- **Control Actions Taken:** Member 2 fixed `typescript:S2871`; Member 1 verified PostgreSQL `CHAR(64)` false positives and marked both `FALSE-POSITIVE` in SonarCloud, achieving Rating **A** and passing `Member 1 / Required` in [run `46139889830`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830).
+
 ---
 
 ## 2. GQM (Goal-Question-Metric) Framework
@@ -32,21 +37,19 @@
   - **Metric: Requirements Coverage (%)**
   - **Formula:** $\frac{\text{Requirements with Verified Automated Tests}}{\text{Total Documented Functional Requirements}} \times 100$
   - **Calculation:**
-    - Total Functional Requirements: 10
-    - Fully Verified Requirements Passing: 3 (REQ-RES-01, REQ-RES-02, REQ-RES-03)
-    - Tested Requirements Exposing Implementation Gaps: 7 (REQ-RES-04 through REQ-RES-10)
+    - Total Functional Requirements: 10 (`REQ-RES-01` through `REQ-RES-10`)
+    - Verified Closed / Passing: 5 (`REQ-RES-01`, `REQ-RES-02`, `REQ-RES-03`, `REQ-RES-05`/`#25`, `REQ-RES-08`/`#21`, `REQ-RES-10`/`#27`)
+    - Automated & Passing on `5084013` with Intentionally Open Residual-Risk Issues (`#18, #19, #20, #22, #26`): 5
     - **Total Requirements Covered by Automated Tests:** 10 / 10 = **100%**
-    - **Requirements Passing Status:** 3 / 10 = **30%** (70% failing / pending team policy resolution)
 
 ### Goal 2: Quantify Application Defect Density Across Core Code
 - **Question 2.1:** How many defects were discovered per thousand lines of reservation application code?
   - **Metric: Defect Density (Defects / KLOC)**
   - **Formula:** $\frac{\text{Total Logged Defects (M2-D01 to M2-D10)}}{\text{Executable Lines of Code in Scoped Controllers (KLOC)}} \times 1000$
   - **Calculation:**
-    - Scoped production code: `reservation.controller.ts` (452 lines) + `table.controller.ts` (112 lines) = 564 LOC = **0.564 KLOC**.
+    - Historical baseline scoped production code: `reservation.controller.ts` (452 lines) + `table.controller.ts` (112 lines) = 564 LOC = **0.564 KLOC**.
     - Confirmed candidate defect issues logged: **10** (GitHub Issues #18–#27).
-    - **Defect Density:** $\frac{10}{0.564} \approx$ **17.73 defects per KLOC**.
-  - **Interpretation:** Demonstrates high defect detection efficacy of boundary value and state-transition testing against the existing upstream code.
+    - **Baseline Defect Density:** $\frac{10}{0.564} \approx$ **17.73 defects per KLOC**.
 
 ### Goal 3: Monitor Defect Triage & Resolution Stability
 - **Question 3.1:** What percentage of reported defects were reopened after being marked fixed?
@@ -54,6 +57,7 @@
   - **Formula:** $\frac{\text{Number of Reopened Defects}}{\text{Total Closed/Resolved Defects}} \times 100$
   - **Calculation:**
     - Total defect issues logged: 10 ([#18–#27](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues)).
-    - Total closed / resolved issues in this triage period: 0 (All 10 remain deliberately open for team policy review).
-    - Reopened defects: 0.
-    - **Audit Observation:** Because Issues #18–#27 are currently open in triage awaiting policy decisions (retry idempotency, cancellation semantics, availability contract), the reopen rate during the active audit window is **0% (0 reopened out of 0 closed)**. No churn has occurred on resolved items.
+    - Total closed/resolved issues on `main` (`5084013`): **5** (`#21`, `#23`, `#24`, `#25`, `#27`).
+    - Remaining intentionally open as documented residual risks: **5** (`#18`, `#19`, `#20`, `#22`, `#26`).
+    - Reopened defects: **0**.
+    - **Defect Reopen Rate:** $\frac{0}{5} \times 100 = \mathbf{0.0\%}$ *(Note: during the earlier pre-fix triage window when 0 issues were closed, the metric was `N/A (0/0)` rather than `0%`).*
