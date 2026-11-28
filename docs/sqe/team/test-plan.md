@@ -56,7 +56,7 @@ The SQE project focuses exclusively on the **Reservations** subsystem connecting
 | Test Level | Scope | Tools & Frameworks | Owner |
 |---|---|---|---|
 | **White-Box Unit & Mutation** | Controller unit tests, Statement/Branch coverage, MCC/MC/DC, Stryker mutation analysis, manual CFG / cyclomatic complexity. | Vitest, `@vitest/coverage-v8`, `@stryker-mutator/core` | **Member 1** |
-| **API & Black-Box Specification** | 382 PostgreSQL API test suite, 296 generated EP/BVA test cases, generator validation, defect register, constraint shift demos. | Vitest, Node.js scripts, Docker PostgreSQL | **Member 2** |
+| **API & Black-Box Specification** | 485 PostgreSQL API test suite (historical baseline: 382), 305 generated EP/BVA test cases (7/7 generator checks), defect register, constraint shift demos. | Vitest, Node.js scripts, Docker PostgreSQL | **Member 2** |
 | **System, Non-Functional & Security** | Browser E2E journeys (Playwright), accessibility (axe/Lighthouse), security headers (CSP/HSTS), dependency audit, PostgreSQL recovery. | Playwright, Nginx, k6, ZAP | **Member 3** |
 
 ---

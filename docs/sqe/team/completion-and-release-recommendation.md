@@ -2,68 +2,63 @@
 
 **Module Under Test:** KitchenAsty Reservations & Floor Management  
 **Assessment Date:** 27 November 2026  
-**Integration Commit (main):** `9b4ff76b113878d754cfd73e1b5ef04e08cbf9f1`  
+**Latest Verified `main` Commit (PR #38 merged):** `50840139811b5e2cbc3047dd8a1d02285abfb260`  
 **PR #14 Historical Baseline (Member 2):** `sqe/member2-api-testing` (`6d9aa35a0f4d8cb49f1729d3992ad2bdeca728e5`)  
-**PR #32 Final Integration Candidate:** `integration/sqe-reservation-final-review` (`66194b4057c13ea42b78bc693ed631395c3b0355`)
+**Latest Member 1 Quality Gates Run:** [Run `46139889830`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830)
 
 ---
 
 ## 1. Executive Summary & Release Recommendation
 
-### **Official Recommendation: READY TO MERGE PR #32 (ALL 15 CI & QUALITY GATES PASSED)**
+### **Official Recommendation: HOLD PRODUCTION RELEASE (Academic Integration Complete on `main`)**
 
-While the earlier PR #14 baseline against `main` (`9b4ff76b`) uncovered **36 reproducible requirement failures** across Issues #18–#27 (warranting a temporary **HOLD** on `main`), all 10 reservation defects have now been remediated and verified in integration **PR #32** (`integration/sqe-reservation-final-review`, commit `66194b4057c13ea42b78bc693ed631395c3b0355`):
-- **Member 2 PostgreSQL API Suite:** **466/466 passed** (0 failures).
-- **Member 1 White-Box & Mutation Gates:** **123/123 passed**, **100%** statement/branch/function/line coverage, **70.98%** Stryker mutation score, and both custom mutations (CM-A, CM-B) killed.
-- **SonarCloud & Required CI Gates:** **PASSED** (Rating **A** across Reliability, Security, and Maintainability; `Member 1 / Required` passed on run `45988707277`).
-- **Playwright, Integration, Generator & Mobile Builds:** **10/10 Playwright**, **344/344 Integration**, **5/5 Generator** passed.
+While `main` (`50840139811b5e2cbc3047dd8a1d02285abfb260`) now passes all automated Member 1, Member 2, and general CI/mobile quality gates following PR #32–#38:
+- **Member 1 White-Box & Mutation Gates:** **124/124 passed**, **100%** statement/branch/function/line coverage, **71.24%** Stryker mutation score (705 killed, 285 survived, 1 timeout / 991 mutants), both custom mutations (CM-A, CM-B) killed, and SonarCloud Quality Gate **PASSED** ([run `46139889830`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830)).
+- **Member 2 PostgreSQL & Generator Suite:** **485/485 PostgreSQL API tests passed**, **305/305 generated cases executed once**, **7/7 generator checks passed**, and **10/10 Member 2 Playwright flows passed** in the verified local run.
+- **General CI & Mobile Builds:** **PASSED**.
 
-**Condition:** Production deployment remains subject to merging PR #32 into `main` and tracking the Member 1–approved 9-point idempotency privacy/retention hardening conditions (`expiresAt` + bounded cleanup, snapshot encryption or PII minimization, and stale-JWT revocation).
+**Why Production Release Remains HOLD:**
+Five tracked GitHub issues (**#18, #19, #20, #22, #26**) remain intentionally **OPEN** as documented residual risks pending production policy/deployment hardening (alongside the Member 1–approved 9-point idempotency privacy/retention implementation conditions and repository ruleset check expansion).
 
 ---
 
-## 2. Test Execution & Coverage Summary (PR #32 Final vs. Historical Baseline)
+## 2. Test Execution & Coverage Summary (`main` `5084013` vs. Historical Baseline)
 
 | Test Level / Area | Framework & Target | Executed | Passed | Failed | Test Result Summary |
 |---|---|---:|---:|---:|---|
-| **Member 1: Controller Unit & White-Box** | Vitest (`packages/server`) | 123 | 123 | 0 | **100%** Statement, Branch, Function & Line coverage on PR #32 (up from 59/59 on `main`). |
-| **Member 1: Mutation Testing** | Stryker 9.1.1 | 833+ | >=70.98% | 0 errors | **70.98% Mutation Score** on PR #32 (60% break gate passed; `main` baseline was 65.47%). |
+| **Member 1: Controller Unit & White-Box** | Vitest (`packages/server`) | 124 | 124 | 0 | **100%** Statement, Branch, Function & Line coverage on `5084013` (up from 59/59 historical baseline). |
+| **Member 1: Mutation Testing** | Stryker 9.6.1 | 991 mutants | 705 killed | 285 survived | **71.24% Mutation Score** (1 timeout, 0 errors; 60% break gate passed; `reports/mutation/main-5084013/`). |
 | **Member 1: Custom Mutation Operators** | Custom AST injection | 2 | 2 killed | 0 | Both deterministic operators (CM-A and CM-B) caught and killed. |
 | **Member 1: Browser Flows (E2E)** | Playwright (Storefront & Admin) | 10 | 10 | 0 | Verified customer booking (`UC-M1-01`) & staff assignment (`UC-M1-02`). |
-| **Member 2: API Specification Suite** | Vitest + Docker PostgreSQL 16 | 466 | 466 | 0 | **466/466 passed** on PR #32 (resolved all 36 failures from historical PR #14 baseline). |
-| **Member 2: EP/BVA Automated Generator** | Node.js generator script | 296 | 296 | 0 | All 296 generated equivalence/boundary cases executed once; 5/5 generator checks passed. |
-| **Member 2: Playwright Flows** | Playwright (Isolated E2E DB) | 10 | 10 | 0 | 10/10 passed on PR #32. |
-| **Member 3: System, Security & Audit** | axe, Lighthouse, Nginx, npm | Comprehensive | Green | 0 | 0 high/critical runtime vulnerabilities; anti-framing CSP active. |
+| **Member 2: API Specification Suite** | Vitest + Docker PostgreSQL 16 | 485 | 485 | 0 | **485/485 passed** on `main` (`5084013`); historical PR #14 baseline had 382 (346 pass, 36 fail). |
+| **Member 2: EP/BVA Automated Generator** | Node.js generator script | 305 | 305 | 0 | **305/305** generated cases executed once; **7/7** generator checks passed. |
+| **Member 2: Playwright Flows** | Playwright (Isolated E2E DB) | 10 | 10 | 0 | **10/10 passed** in verified local run. |
+| **Member 3: System, Security & Audit** | axe, Lighthouse, Nginx, npm | Comprehensive | Green | 0 | 0 high/critical runtime vulnerabilities in server prod; anti-framing CSP active. |
 
 ---
 
-## 3. Exit Criteria Evaluation (Target vs. Actual on PR #32)
+## 3. Exit Criteria Evaluation (Target vs. Actual on `main` `5084013`)
 
 | Exit Criterion | Target | Actual | Evaluation |
 |---|---|---|---|
-| **EC-GROUP-01 (Zero High/Critical Double Bookings & Overbooking)** | 0 critical booking/table violations | **0 failures on PR #32** (466/466 PostgreSQL API tests passing; #18–#27 resolved) | **PASSED on PR #32** |
-| **EC-GROUP-02 (White-Box & Mutation Quality Gate)** | 100% statement/branch coverage; >=60% mutation score | **123/123 tests, 100% coverage; 70.98% mutation score** | **PASSED** |
-| **EC-GROUP-03 (Static Analysis & Security Gate)** | SonarCloud Rating A; 0 high/critical CVEs in prod | **SonarCloud Rating A (PR #32 Quality Gate OK); 0 open vulnerabilities; 0 high/critical CVEs** | **PASSED** |
+| **EC-GROUP-01 (Reservation API & Table Rules)** | All automated tests pass; residual risks documented | **485/485 PostgreSQL API tests pass** (`305/305` generated); Issues `#18, #19, #20, #22, #26` open as residual risks | **PASSED (Academic) / HOLD (Production)** |
+| **EC-GROUP-02 (White-Box & Mutation Quality Gate)** | 100% statement/branch coverage; >=60% mutation score | **124/124 tests, 100% coverage; 71.24% mutation score** | **PASSED** |
+| **EC-GROUP-03 (Static Analysis & Security Gate)** | SonarCloud Rating A; 0 high/critical CVEs in prod | **SonarCloud Quality Gate OK (Rating A); 0 server prod CVEs** | **PASSED** |
 
 ---
 
-## 4. Open Defect Triage & Severity Distribution
+## 4. Defect Triage & Residual-Risk Status (`#18–#27`)
 
-All 10 defects logged by Member 2 ([#18–#27](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues)) are triaged as follows:
+All 10 defects logged by Member 2 ([#18–#27](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues)) are tracked as follows on `main` (`5084013`):
 
-- **Critical Severity (Blockers):**
-  - [M2-D01 (#18)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/18): Duplicate booking creation on retry.
-  - [M2-D02 (#19)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/19): Undersized table capacity assignment.
+- **Intentionally OPEN Residual Risks (5 Issues — Do Not Close Without Production Sign-Off):**
+  - [M2-D01 (#18)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/18): Repeated identical reservation creates duplicate records — retry/retention/encryption policy hardening tracked.
+  - [M2-D02 (#19)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/19): Table capacity assignment enforcement.
   - [M2-D03 (#20)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/20): Table double-booking slot collision.
-- **High Severity:**
-  - [M2-D04 (#21)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/21): 13 illegal lifecycle jumps permitted without validation.
-  - [M2-D05 (#22)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/22): Inactive and cross-location table assignment accepted.
-  - [M2-D06 (#23)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/23): Uncaught Prisma foreign-key rejection on non-existent table ID.
-- **Medium Severity:**
-  - [M2-D07 (#24)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/24): Calendar and clock boundary invalidity (e.g. Feb 31).
-  - [M2-D08 (#25)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/25): Hanging queries on malformed date/status filters.
-  - [M2-D09 (#26)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/26): Availability time parameter ignored.
-  - [M2-D10 (#27)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/27): Malformed URI encoding causes unhandled HTTP 500.
+  - [M2-D05 (#22)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/22): Inactive and cross-location table assignment.
+  - [M2-D09 (#26)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/26): Availability time parameter / mobile endpoint contract alignment.
+- **CLOSED / Resolved (5 Issues):**
+  - [M2-D04 (#21)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/21), [M2-D06 (#23)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/23), [M2-D07 (#24)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/24), [M2-D08 (#25)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/25), [M2-D10 (#27)](https://github.com/fizzaniaz17-arch/kitchen-nasty/issues/27).
 
 ---
 

@@ -13,8 +13,9 @@
 | **Upstream Repository** | https://github.com/mighty840/kitchenasty |
 | **License** | MIT (`LICENSE`) |
 | **Exact Upstream Baseline Commit** | `d6af7237e9569ebeab19ccab375362f9d144e25e` (`chore: release 0.3.2 (#63)`) |
-| **Team `main` HEAD (Pre-PR #32)** | `9b4ff76b113878d754cfd73e1b5ef04e08cbf9f1` (`Merge pull request #28`) |
-| **PR #32 Integration Commit** | `66194b4057c13ea42b78bc693ed631395c3b0355` (`fix(sqe): rely on PostgreSQL ordering for table locks`) |
+| **Team `main` HEAD (Latest Verified)** | `50840139811b5e2cbc3047dd8a1d02285abfb260` (`Merge pull request #38`) |
+| **Historical `main` Pre-Integration** | `9b4ff76b113878d754cfd73e1b5ef04e08cbf9f1` (`Merge pull request #28`) |
+| **Latest Member 1 Quality Gates Run** | https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830 |
 
 ---
 
@@ -123,11 +124,11 @@ npm run db:reset -w packages/server
 - **Red (Before Fix):** Commit `d405f83` added a failing white-box test expecting HTTP `400` (`Cannot reserve in the past`). Evidence: [`docs/sqe/member-1/evidence/fix-pr-red.txt`](../member-1/evidence/fix-pr-red.txt), [`pr8-member1-red-d405f83.png`](../member-1/screenshots/pr8-member1-red-d405f83.png).
 - **Green (After Fix):** Commit `80f720c` added the past-date guard in `createReservation`, turning the test and CI gate green while maintaining 100% branch coverage. Evidence: [`docs/sqe/member-1/evidence/fix-pr-green.txt`](../member-1/evidence/fix-pr-green.txt), [`pr8-member1-green-03d977c.png`](../member-1/screenshots/pr8-member1-green-03d977c.png).
 
-### B. Intentionally Blocked Pull Request (**PR #6**)
+### B. Intentionally Blocked Pull Request (**PR #6** — Historically Blocked, Subsequently Merged)
 - **Branch:** `demo/blocked-party-size-v2` (Commit `1eedc87cd139459b0f053e47d72bddc1f5de2e6c`)
 - **Regression:** Controlled change reducing maximum party size from `.max(50)` to `.max(40)`.
-- **Pipeline Block Proof:** `Member 1 / Required` failed and repository ruleset enforcement blocked merging. Evidence: [`docs/sqe/member-1/evidence/blocked-pr-red.txt`](../member-1/evidence/blocked-pr-red.txt), [`pr6-member1-blocked-run-1eedc87.png`](../member-1/screenshots/pr6-member1-blocked-run-1eedc87.png).
+- **Pipeline Block Proof:** `Member 1 / Required` failed and repository ruleset enforcement blocked merging. PR #6 was subsequently merged after restoring the gate. Evidence: [`docs/sqe/member-1/evidence/blocked-pr-red.txt`](../member-1/evidence/blocked-pr-red.txt), [`pr6-member1-blocked-run-1eedc87.png`](../member-1/screenshots/pr6-member1-blocked-run-1eedc87.png).
 
-### C. Final Passing Integration Pull Request (**PR #32**)
-- **URL:** https://github.com/fizzaniaz17-arch/kitchen-nasty/pull/32 (`integration/sqe-reservation-final-review`, Commit `66194b4057c13ea42b78bc693ed631395c3b0355`)
-- **Result:** All 15 hosted checks **PASSED**, including `Member 1 / Required` (https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/45988707277) and SonarCloud Quality Gate **OK** (https://sonarcloud.io/dashboard?id=fizzaniaz17-arch_kitchen-nasty&pullRequest=32).
+### C. Latest Verified `main` Integration (**PR #38** / `50840139811b5e2cbc3047dd8a1d02285abfb260`)
+- **Member 1 Quality Gates:** https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830 — **PASSED** (124/124 tests, 100% coverage, 71.24% mutation score, CM-A & CM-B killed, Sonar Quality Gate PASSED).
+- **Member 2 PostgreSQL Suite:** 485/485 passed, 305/305 generated cases executed once, 7/7 generator checks passed, 10/10 local Playwright passed.
