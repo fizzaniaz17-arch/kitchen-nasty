@@ -27,6 +27,7 @@ jobs:
             -Dsonar.projectVersion=03d977cf352699dbfca919c4209056c1116e3818
             -Dsonar.sources=.
             -Dsonar.sourceEncoding=UTF-8
+            -Dsonar.ci.autoconfig.disabled=true
 
       - name: Verify isolated-file complexity
         shell: bash
@@ -65,9 +66,8 @@ jobs:
 
           measures_response="$(curl -sS -H "Authorization: Bearer ${SONAR_TOKEN}" --get \
             "https://sonarcloud.io/api/measures/component" \
-            --data-urlencode "branch=scratch/sonar-update-reservation" \
             --data-urlencode "component=${PROJECT_KEY}:updateReservation.ts" \
-            --data-urlencode "metricKeys=complexity" \
+            --data-urlencode "metricKeys=complexity,cognitive_complexity" \
             --write-out $'\n%{http_code}')"
           http_status="${measures_response##*$'\n'}"
           measures_json="${measures_response%$'\n'*}"
