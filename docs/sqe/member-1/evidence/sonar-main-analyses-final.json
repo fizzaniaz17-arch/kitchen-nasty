@@ -1,0 +1,73 @@
+﻿{
+    "paging":  {
+                   "pageIndex":  1,
+                   "pageSize":  5,
+                   "total":  10
+               },
+    "analyses":  [
+                     {
+                         "key":  "f6be108d-9b29-4042-a532-1c62c38ee81e",
+                         "date":  "2026-11-28T13:44:09+0000",
+                         "events":  [
+                                        {
+                                            "key":  "AaIiZwvZsnnA0eTif65g",
+                                            "category":  "VERSION",
+                                            "name":  "0.3.2"
+                                        }
+                                    ],
+                         "projectVersion":  "0.3.2",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "0fe8e5944b8c28c7b8a6f7c0c2f6614974f83e5d"
+                     },
+                     {
+                         "key":  "b997426d-5ff1-4620-93e5-e7da0a603dbe",
+                         "date":  "2026-11-28T13:08:58+0000",
+                         "events":  [
+
+                                    ],
+                         "projectVersion":  "0.3.2",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "4cf8361ce46046bdf7982a2a5eaaa291a0d2147b"
+                     },
+                     {
+                         "key":  "8cf684eb-507d-4b5f-aa36-18978019ad01",
+                         "date":  "2026-11-28T11:27:37+0000",
+                         "events":  [
+                                        {
+                                            "key":  "AaIh6eUQUQj2b7n8EmwA",
+                                            "category":  "QUALITY_GATE",
+                                            "name":  "Green (was Red)",
+                                            "description":  ""
+                                        }
+                                    ],
+                         "projectVersion":  "0.3.2",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "50840139811b5e2cbc3047dd8a1d02285abfb260"
+                     },
+                     {
+                         "key":  "60a2d8e5-388f-43b9-a0ac-c835489b1ebb",
+                         "date":  "2026-11-27T20:28:24+0000",
+                         "events":  [
+                                        {
+                                            "key":  "AaIesqpLrsNnfvDQuxxH",
+                                            "category":  "QUALITY_GATE",
+                                            "name":  "Red (was Green)",
+                                            "description":  "Coverage on New Code \u003c 80"
+                                        }
+                                    ],
+                         "projectVersion":  "0.3.2",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "4339b9f5a1ce3d66e4e7b584cff95ff098ec3031"
+                     },
+                     {
+                         "key":  "3325ad48-4050-44b9-a40f-b1b984b9fa60",
+                         "date":  "2026-11-27T14:18:46+0000",
+                         "events":  [
+
+                                    ],
+                         "projectVersion":  "0.3.2",
+                         "manualNewCodePeriodBaseline":  false,
+                         "revision":  "8f4afda5e960d640f59bb5f81b11186b206b978c"
+                     }
+                 ]
+}
