@@ -124,3 +124,24 @@ The final local logs are preserved in `evidence/past-date-fixed-tests.txt`, `evi
 The current `main` SHA remains `00f0449039601f0a5de1fd39e4d3365e9bbc0b77`; its post-merge Member 1 workflow passed at run `45004176915`. PR #6 remains open, targets `main`, and is unmerged. Its latest verified head is `1eedc87cd139459b0f053e47d72bddc1f5de2e6c`; the intentional party-size regression failed the required gate in run `45007186708`, and Sonar was skipped because coverage failed. The supplied authentic merge-box and failed-run captures are preserved in `screenshots/Screenshot 2026-11-22 141015.png` and `screenshots/Screenshot 2026-11-22 141104.png`. PR #6 was not changed.
 
 The manual `updateReservation` complexity remains `V(G)=9` (`E=26`, `N=19`, `P=1`, eight explicit decisions plus one). Its function-level Sonar measurement is still pending; neither the controller total nor a different function's metric is substituted.
+
+---
+
+## Final Reconciliation (`main` at `d2b85bbeab997c4875861ed7930826e8f5cbcd1f`)
+
+### 1. Isolated `updateReservation` SonarCloud Complexity (Resolved in PR #43)
+- **Scan:** `-Dsonar.ci.autoconfig.disabled=true` uploaded `sonar-scratch/updateReservation.ts` (from historical commit `03d977cf352699dbfca919c4209056c1116e3818`) onto the default `master` branch of `fizzaniaz17-arch_kitchen-nasty-update-reservation-scratch` (set to `Public`).
+- **Run & Analysis:** [Run `46163492454`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46163492454), Analysis ID `1fe23821-012b-45d6-8962-dba9bd8c59d9`.
+- **Result:** SonarCloud Cyclomatic Complexity = **9**, Cognitive Complexity = **8**, NCLOC = **30** — **0 difference** vs. manual CFG $V(G) = 9$ (`evidence/sonar-scratch-measures-final.json`, `screenshots/sonar-scratch-complexity-9.png`, `screenshots/sonar-scratch-overview-public.png`).
+- **Note:** This measurement applies strictly to the historical `updateReservation` snapshot at `03d977c`; later PR #32–#38 changes added conflict/idempotency logic to `reservation.controller.ts`. Earlier HTTP 403/404 Free-plan non-main-branch errors are preserved as historical context.
+
+### 2. White-Box Coverage Scope & Exclusions
+- **Configured 100% Denominator (`packages/server/vitest.member1.config.ts`):** `packages/server/src/controllers/reservation.controller.ts` and `packages/server/src/controllers/table.controller.ts`. At `d2b85bb` ([run `46165315180`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46165315180)), **124/124** tests pass with **100%** statements, branches, functions, and lines (`evidence/main-d2b85bb-coverage/`).
+- **Reservation-Related Logic Outside Denominator:** `packages/server/src/routes/reservation.routes.ts`, `packages/server/src/controllers/location.controller.ts`, and `packages/server/src/middleware/auth.ts` are exercised by Member 2's 485/485 PostgreSQL API suite and Member 3's authorization/RBAC tests rather than the Member 1 unit mock denominator.
+- **Unrelated Modules Excluded:** `allergen`, `automation`, `category`, `consent`, `coupon`, `dashboard`, `delivery-zone`, `developer`, `gallery`, `legal`, `loyalty`, `mealtime`, `media`, `menu-item`, `order`, `payment`, `push-token`, `review`, `settings`, `social-auth`, `staff` controllers/routes are outside the Reservations & Table Management scope.
+
+### 3. CI Quality-Gate & Deployment-Gate Audit
+- **Member 1 Workflow (`.github/workflows/member1-quality.yml`):** Enforces `Member 1 / 100% Coverage`, `Member 1 / Mutation 60%` (71.24% on `main`), `Member 1 / Custom Mutations` (`CM-A`, `CM-B`), `Member 1 / Sonar Quality Gate`, and `Member 1 / Required` with **zero** `continue-on-error` or `|| true` escape hatches.
+- **Repository Ruleset (`28089176`):** Enforces **9 required status checks** on PRs to `main` (`Member 1 / Required`, `Member 2 / Reservation API (PostgreSQL)`, `Lint`, `Unit Tests`, `Integration Tests`, `E2E Tests`, `Security Audit`, `Build`, `SonarCloud Code Analysis`).
+- **Deferred Shared CI Item:** `.github/workflows/ci.yml` line 126 uses `npm audit --audit-level=high || true`. Left untouched for Member 3 coordination.
+- **Deployment Gate Limitation (`.github/workflows/demo.yml`):** `demo.yml` triggers on `push: tags: ['v*']` without a workflow `needs` dependency on `CI` or `Member 1 / Required`. No live deployment was triggered; tag/environment protection rules are required before production deployment (release remains **HOLD**).

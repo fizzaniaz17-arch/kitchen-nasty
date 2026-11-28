@@ -1,21 +1,17 @@
-# Remaining Work and How to Finish
+# Remaining Work and Final Status (Member 1)
 
-## Completed and verified
+## Completed and Verified (`main` at `d2b85bbeab997c4875861ed7930826e8f5cbcd1f`)
 
-- Main is still at `00f0449039601f0a5de1fd39e4d3365e9bbc0b77`; its post-merge Member 1 run `45004176915` passed.
-- PR #6 is still open, targets `main`, and is unmerged. It remains the intentional blocked party-size demo. Its failed required check, merge box, and Actions run evidence are retained in `screenshots/`.
-- The separate past-date fail-to-pass fix is PR #8: regression-only commit `d405f8326be9d8e2db29f60ff7005e4863b46eef`, production fix `80f720cc750accccb0e46004dbe8fe3d8e67928c`, and final integration-fixture correction `03d977cf352699dbfca919c4209056c1116e3818`.
-- At application-code head `03d977cf352699dbfca919c4209056c1116e3818`, all Member 1, CI, and Mobile Builds checks passed. The report/evidence-only commit `1c56e714d3fd9f3f0e3d81ca469492713a54acdd` also passed the same workflow groups. PR #8 remains open for review; do not merge it as part of this evidence task.
-- Final local Member 1 tests: 59/59 passed. Coverage: 100% statements, branches, functions, and lines. Mutation: 64.78%, exceeding the 60% threshold.
+- **Latest `main` Quality Gates:** [Run `46165315180`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46165315180) on `d2b85bb` passed all 5 Member 1 jobs (`100% Coverage`, `Mutation 60%`, `Custom Mutations`, `Sonar Quality Gate`, and `Member 1 / Required`).
+- **White-Box & Coverage:** **124/124** Member 1 tests passed with **100%** statements, branches, functions, and lines across the configured reservation/table controller scope (`docs/sqe/member-1/evidence/main-d2b85bb-coverage/`, `main-d2b85bb-whitebox-tests.txt`).
+- **Mutation Testing:** **71.24%** mutation score (**705** killed, **285** survived, **1** timeout, **0** no-coverage / **991** total mutants; preserved in `reports/mutation/main-5084013/`), exceeding the unchanged 60% break threshold. Both custom business-rule operators (`CM-A` and `CM-B`) are deterministically killed.
+- **Isolated `updateReservation` SonarCloud Complexity (Resolved in PR #43):** Analysis `1fe23821-012b-45d6-8962-dba9bd8c59d9` ([run `46163492454`](https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46163492454)) scanned `updateReservation.ts` (from `03d977c`) onto the default `master` branch of the now-public scratch project, returning **Cyclomatic Complexity = 9** and **Cognitive Complexity = 8** — matching the manual CFG $V(G) = 26 - 19 + 2(1) = 9$ with **0 difference** (`docs/sqe/member-1/evidence/sonar-scratch-measures-final.json`, `screenshots/sonar-scratch-complexity-9.png`). Earlier HTTP 403/404 and Free-plan non-main-branch errors are preserved strictly as historical context.
+- **PR #6 & PR #8 Historical Evidence:** PR #6 (controlled party-size regression at `1eedc87cd139459b0f053e47d72bddc1f5de2e6c`) was historically blocked by `Member 1 / Required` and subsequently merged. PR #8 (past-date red-to-green fix: `d405f83` → `80f720c` → `03d977c`) is merged into `main`.
+- **CI Ruleset Enforcement:** Active repository ruleset `28089176` enforces **9 required status checks** on `main` PRs (`Member 1 / Required`, `Member 2 / Reservation API (PostgreSQL)`, `Lint`, `Unit Tests`, `Integration Tests`, `E2E Tests`, `Security Audit`, `Build`, `SonarCloud Code Analysis`).
+- **Browser Use Cases:** `UC-M1-01` (Storefront) and `UC-M1-02` (Admin) each have 1 main, 2 alternative, and 2 exception flows (**10/10** Playwright tests passing using deterministic route interception; `screenshots/playwright-member1.png`).
 
-## Remaining: obtain function-level Sonar complexity for `updateReservation`
+## Remaining Limitations & Deferred Items
 
-The manual CFG is verified as `E=26`, `N=19`, `P=1`, `V(G)=9` (eight explicit decisions plus the formula baseline). The Sonar quality gate passes for the latest PR, but its job does not provide a function-level complexity measurement; a controller-wide number is not an acceptable substitute.
-
-An approved SonarCloud scratch project has now analyzed the exact function from source SHA `03d977cf352699dbfca919c4209056c1116e3818`. SonarScanner CLI `8.0.1.6346` completed analysis `0e966ce9-1b82-4100-9fe6-3a2c959a7d6a` with exactly one indexed TypeScript file. Reading its complexity measure returned HTTP 403; the configured analysis credential cannot read that metric. The source scope, analysis ID, and blocker are recorded in `evidence/sonar-function-scratch-status.txt`.
-
-**Minimum remaining action:** sign into SonarCloud with an identity that has Browse permission to the scratch project, or configure a separate protected credential with that permission, then retrieve the `complexity` measure for `updateReservation.ts`. Do not replace the working scan token unless its use for scanning is preserved. Record the returned value and screenshot/export; keep it distinct from the manual CFG value until then. The manual CFG remains valid at fix SHA `80f720cc750accccb0e46004dbe8fe3d8e67928c` because that commit changed `createReservation`, not `updateReservation`.
-
-## After team review
-
-PR #8 is open and all its checks pass. The past-date fix is therefore verified but is not yet in `main`. Once the team approves and merges PR #8, verify the resulting main SHA and its post-merge Member 1/Sonar runs; do not push directly to `main`.
+1. **Personal Confirmations Pending from Member 1 (Fizza):** Individual roll-number mapping, actual/retrospective effort hours, and personal AI-use prompt/verification sign-off remain pending Fizza's direct confirmation.
+2. **Deferred Shared CI Security Audit (`|| true`):** `.github/workflows/ci.yml` line 126 contains `npm audit --audit-level=high || true`. Because dependency/security audit remediation belongs to Member 3 (currently unavailable), this line is intentionally left untouched and documented as a deferred shared coordination item.
+3. **Deployment Workflow Gating (`.github/workflows/demo.yml`):** `demo.yml` triggers on `push: tags: ['v*']` and does not reference `Member 1 / Required` or `CI` via workflow `needs`. Production deployment remains **HOLD**; tag/environment protection rules are required before any live deployment.
