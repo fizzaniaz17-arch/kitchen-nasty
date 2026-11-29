@@ -8,11 +8,11 @@ Security evaluation covered dependency vulnerabilities, security response header
 
 | Audit scope | Initial findings | Final findings |
 |---|---:|---:|
-| Full dependency tree | 95 | 23 (current recheck) |
+| Full dependency tree | 95 | 25 (current recheck) |
 | Production dependencies | 62 | 21 (current recheck) |
 | Server production dependencies | Not recorded separately | 0 |
 
-The current full audit contains 0 critical, 1 high, and 22 moderate findings.
+The current full audit contains 0 critical, 1 high, and 24 moderate findings.
 The combined production-only audit contains 0 critical, 1 high, and 20
 moderate findings. The server production workspace audit contains no findings.
 The audit includes all workspaces, including the Expo mobile dependency tree;
@@ -25,9 +25,10 @@ to image-size 2.x is not compatible with Metro 0.81.5's callable CommonJS
 import. Metro 0.82.5 still depends on image-size; Metro 0.83.8 replaces it
 with vendored parsers, but upgrading the coupled Metro family outside the
 Expo 52 / React Native 0.76 toolchain's expected range needs a full mobile
-compatibility migration. No untested override was applied. See the
-`../../docs/student-3/security-audit-exception-proposal.md` proposal; it is
-pending approval and is not implemented.
+compatibility migration. No untested override was applied. The narrow exception
+for these two advisory IDs is implemented in the CI gate, proposed for
+repository-owner review in PR #46, and expires 2026-12-29; no approval record is
+claimed. See `../../docs/student-3/security-audit-exception-proposal.md`.
 
 Detailed advisory analysis and remediation decisions are documented in `../../docs/sqe/student-3/dependency-audit.md`.
 
@@ -36,18 +37,18 @@ Detailed advisory analysis and remediation decisions are documented in `../../do
 The previous `npm audit --audit-level=high || true` step discarded every audit
 failure and could report a passing Security Audit check despite high findings.
 The workflow now retains the full `npm audit --json` report and stderr as a CI
-artifact, validates the audit schema, and fails the existing **Security Audit**
-job context whenever any high or critical finding exists. A self-test proves
-high and critical reports fail, moderate-only reports pass, and malformed or
-incomplete reports fail closed. The current full audit has 1 high and 22
-moderate findings, so the corrected job is expected to fail until that high
-finding is fixed or a narrowly scoped exception is approved. No exception has
-been applied. See the pending proposal at
-`../../docs/student-3/security-audit-exception-proposal.md`.
+artifact, validates the complete audit schema and totals, and fails the existing
+**Security Audit** job context on every high or critical finding outside the
+exact exception. The exception checks advisory IDs, locked package version,
+Expo/Metro dependency path, owner-review status, and expiry. Tests cover
+unrelated high/critical findings, malformed/incomplete/inconsistent audit
+data, mismatches, unmatched/expired exceptions, and the exact allowed match.
+Current audit: 1 high and 24 moderate; the allowed high remains visible in the
+unfiltered report. See `../../docs/student-3/security-audit-exception-proposal.md`.
 
 Raw local audit output: `security/npm-audit-enforcement-2026-11-29.json`;
-gate test and expected-failing current result:
-`evidence/tests/security-audit-gate-tests.txt` and
+gate test and exact exception verification:
+`evidence/tests/security-audit-gate-exception-2026-11-29.txt` and
 `evidence/tests/security-audit-current-gate.txt`.
 
 ### Recovery error disclosure (2026-11-29)

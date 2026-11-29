@@ -1,6 +1,8 @@
-# Pending proposal: Metro `image-size` advisories
+# Temporary CI exception proposed for owner review: Metro `image-size` advisories
 
-**Status: awaiting explicit approval. No exception is implemented.** The Security Audit job currently fails on these findings as designed.
+**Status: implemented as a temporary CI exception and proposed for repository-owner review in PR #46. No approval is claimed or recorded.** The gate only permits the exact advisory/package/version/dependency-path combination below, and fails if the exception is expired or no longer matches the audit and lockfile.
+
+The machine-readable rule is [`scripts/security-audit-exception.json`](../../scripts/security-audit-exception.json). Its tests are [`scripts/security-audit-gate.test.js`](../../scripts/security-audit-gate.test.js); the gate also checks its expiry against the current UTC date and validates that raw severity totals match the complete audit vulnerability map. Test evidence: `../../reports/student-3/evidence/tests/security-audit-gate-exception-2026-11-29.txt`.
 
 ## Narrow scope proposed for review
 
@@ -22,4 +24,4 @@ The npm audit metadata reports an available semantic-version fix, but that metad
 
 The local Expo compatibility check also reports pre-existing SDK/package drift, including React Native 0.76.7 where this Expo installation expects 0.76.9, plus Expo Router, navigation, and native-module version mismatches. Its output is `../../reports/student-3/evidence/tests/expo-install-compatibility-check-2026-11-29.txt`. This reinforces that changing the Metro family in this security-only task should wait for an explicit mobile compatibility migration and build validation.
 
-Approval must be recorded before an allowlist or other exception is added to the gate. Until then, CI must remain red for the current high findings; do not bypass or merge around the required Security Audit check.
+This exact temporary exception is implemented at the user's direction and is marked for repository-owner review. No approval is represented as having occurred. The normal protected-branch review and merge requirements still apply; do not bypass them. If review declines the exception, remove it and keep the Security Audit check blocking until a compatible fix is available.

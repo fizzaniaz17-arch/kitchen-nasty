@@ -359,7 +359,8 @@ describe('reservation query validation', () => {
     try {
       const result = await request(app).get(path).set('Authorization', auth(staff)).query({ locationId, date: base().date });
       expect(result.status).toBe(500);
-      expect(result.body).toEqual({ success: false, error: 'Synthetic database failure' });
+      expect(result.body).toEqual({ success: false, error: 'Internal Server Error' });
+      expect(JSON.stringify(result.body)).not.toMatch(/Synthetic database failure|Prisma|node_modules|kitchen-nasty|D:/);
       expect(await db.reservation.findUniqueOrThrow({ where: { id: row.id } })).toEqual(row);
     } finally {
       failure.mockRestore();

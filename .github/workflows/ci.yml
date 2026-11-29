@@ -123,7 +123,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify security audit gate behavior
-        run: node scripts/security-audit-gate.test.cjs
+        run: node scripts/security-audit-gate.test.js
       - name: Run npm audit and enforce high and critical findings
         shell: bash
         run: |
@@ -136,7 +136,7 @@ jobs:
             echo "npm audit command failed before producing a usable report."
             exit "${audit_status}"
           fi
-          node scripts/security-audit-gate.cjs npm-audit.json
+          node scripts/security-audit-gate.cjs
       - name: Upload full npm audit output
         if: always()
         uses: actions/upload-artifact@v4

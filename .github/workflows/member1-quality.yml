@@ -102,6 +102,8 @@ jobs:
         run: node node_modules/vitest/vitest.mjs run --coverage --coverage.reporter=lcov --coverage.reportsDirectory=coverage/sonar --root packages/storefront
       - name: Generate admin coverage
         run: node node_modules/vitest/vitest.mjs run --coverage --config vitest.config.ts --coverage.reporter=lcov --coverage.reportsDirectory=coverage/sonar --root packages/admin
+      - name: Generate security audit gate coverage
+        run: npx c8 --include scripts/security-audit-gate.cjs --reporter=lcov --reports-dir=scripts/coverage/sonar node scripts/security-audit-gate.test.js
       - name: Normalize LCOV paths
         run: |
           sed -i 's#^SF:src/#SF:packages/server/src/#' packages/server/coverage/sonar/lcov.info
@@ -134,6 +136,10 @@ jobs:
             echo "Admin LCOV paths were not normalized to the repository root."
             exit 1
           fi
+          if [ ! -f scripts/coverage/sonar/lcov.info ] || ! grep -q '^SF:.*scripts/security-audit-gate.cjs' scripts/coverage/sonar/lcov.info; then
+            echo "Accurate security audit gate coverage was not generated."
+            exit 1
+          fi
       - name: Analyze and wait for this analysis quality gate
         uses: SonarSource/sonarqube-scan-action@v7
         env:
@@ -142,9 +148,21 @@ jobs:
           args: >-
             -Dsonar.projectKey=fizzaniaz17-arch_kitchen-nasty
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
-            -Dsonar.javascript.lcov.reportPaths=packages/server/coverage/sonar/lcov.info,packages/storefront/coverage/sonar/lcov.info,packages/admin/coverage/sonar/lcov.info
+            -Dsonar.javascript.lcov.reportPaths=packages/server/coverage/sonar/lcov.info,packages/storefront/coverage/sonar/lcov.info,packages/admin/coverage/sonar/lcov.info,scripts/coverage/sonar/lcov.info
             -Dsonar.qualitygate.wait=true
             -Dsonar.qualitygate.timeout=300
+      - name: Upload Sonar coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonar-coverage-${{ github.run_id }}
+          path: |
+            packages/server/coverage/sonar/lcov.info
+            packages/storefront/coverage/sonar/lcov.info
+            packages/admin/coverage/sonar/lcov.info
+            scripts/coverage/sonar/lcov.info
+          if-no-files-found: warn
+          retention-days: 14
 
   member1-required:
     name: Member 1 / Required

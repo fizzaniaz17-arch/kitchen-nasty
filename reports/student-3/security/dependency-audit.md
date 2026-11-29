@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This report reconciles the **pre-remediation baseline** dependency audit (`npm-audit.json`: **89** findings) with the **post-remediation** audit (`npm-audit-final.json`: **22** findings) and the **current integration branch** audit (**23** findings after installing `@axe-core/playwright` and `lighthouse` plus 2026-11-26 registry advisories).
+This report reconciles the **pre-remediation baseline** dependency audit (`npm-audit.json`: **89** findings) with the **post-remediation** audit (`npm-audit-final.json`: **22** findings) and the **current team security branch** audit (**25** findings after later workspace tooling and registry advisories).
 
 | Audit Snapshot | Evidence File / Command | Critical | High | Moderate | Low | Total |
 |---|---|---:|---:|---:|---:|---:|
@@ -10,11 +10,11 @@ This report reconciles the **pre-remediation baseline** dependency audit (`npm-a
 | **Post-remediation (PR #7, 2026-11-22)** | `reports/student-3/security/npm-audit-final.json` | 0 | 1 | 21 | 0 | **22** |
 | **Server production workspace (PR #7)** | `reports/student-3/security/npm-audit-server-production-final.json` | 0 | 0 | 0 | 0 | **0** |
 | **Integration branch `npm install` (2026-11-27)** | `npm install` on `integration/final-sqe-submission` | 0 | 1 | 22 | 0 | **23** |
-| **Team security branch (2026-11-29)** | `npm audit --json` in isolated current worktree | 0 | 1 | 22 | 0 | **23** |
+| **Team security branch (2026-11-29)** | `npm audit --json` in isolated current worktree, including c8 coverage tooling | 0 | 1 | 24 | 0 | **25** |
 
 ---
 
-## Why the Counts Differ (89 → 22 → 23)
+## Why the Counts Differ (89 → 22 → 25)
 
 1. **Why the original audit reported 89 findings (`npm-audit.json`)**:
    - It was captured on the un-remediated `0.3.2` baseline (`d6af723`) across all workspaces (`server`, `admin`, `storefront`, `docs`, `mobile`) and root devDependencies before PR #7's compatible updates and `overrides` were applied.
@@ -25,8 +25,8 @@ This report reconciles the **pre-remediation baseline** dependency audit (`npm-a
 3. **Why the post-remediation audit reported 22 findings (`npm-audit-final.json`)**:
    - All **5 critical**, **46 of 47 high**, and all **7 low** findings were eliminated, leaving **1 high** and **21 moderate** findings concentrated in Expo 52 / Metro (`packages/mobile`) and Stryker devDependencies.
    - The `packages/server` production audit dropped to **0 vulnerabilities**.
-4. **Why the current integration branch reports 23 findings (`0 critical, 1 high, 22 moderate`)**:
-   - Reflects the 2026-11-26 npm registry advisory for `i18next` (`< 26.3.4`, moderate) documented in `docs/sqe/student-3/dependency-audit.md`, not a regression in `packages/server`.
+4. **Why the current security branch reports 25 findings (`0 critical, 1 high, 24 moderate`)**:
+   - Includes the 2026-11-26 npm registry advisory for `i18next` (`< 26.3.4`, moderate) and two additional moderate findings in the c8 coverage tooling added to generate real Sonar coverage for the audit gate. This is not a regression in `packages/server`.
 
 ---
 
@@ -48,6 +48,6 @@ This report reconciles the **pre-remediation baseline** dependency audit (`npm-a
 ## Retained Evidence Files
 - Pre-remediation baseline: `reports/student-3/security/npm-audit.json` (89 findings) and `npm-audit-baseline.json`
 - Post-remediation: `reports/student-3/security/npm-audit-final.json` (22 findings) and `npm-audit-server-production-final.json` (0 findings)
-- Current full audit: `reports/student-3/security/npm-audit-enforcement-2026-11-29.json` (23 findings); gate self-test and current expected-failing gate output are in `reports/student-3/evidence/tests/`.
-- The CI Security Audit job now enforces high/critical findings and retains complete JSON and stderr as an uploaded artifact. The current job cannot pass while the high finding remains unless a compatible fix or approved narrow exception is provided. Exception proposal: `docs/student-3/security-audit-exception-proposal.md` (approval pending; no exception implemented).
+- Current full audit: `reports/student-3/security/npm-audit-enforcement-2026-11-29.json` (25 findings); gate self-test and narrow exception verification are in `reports/student-3/evidence/tests/`.
+- The CI Security Audit job now enforces high/critical findings and retains complete JSON and stderr as an uploaded artifact. It permits only the exact image-size advisories/package/version/Expo-Metro path through 2026-12-29 while failing every other high/critical finding. The machine-readable exception is proposed for repository-owner review in PR #46; no approval record is claimed. See `docs/student-3/security-audit-exception-proposal.md`.
 - Detailed advisory triage: `docs/sqe/student-3/dependency-audit.md`

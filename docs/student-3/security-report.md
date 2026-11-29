@@ -6,7 +6,7 @@ This report retains its earlier workspace audit (89 findings) and earlier
 passive ZAP measurement (169 alert instances/eight alert types) as historical
 results from the report version committed on 2026-11-27. They describe a
 different audit and ZAP session from the latest Member 3 evidence. The current
-dependency audit reports 23 findings (0 critical, 1 high, 22 moderate), and the
+dependency audit reports 25 findings (0 critical, 1 high, 24 moderate), and the
 current workflow-proxied ZAP report records 62 alert instances across 9 groups,
 including 5 staff-workflow requests. Current data and the enforced audit-gate
 behavior are documented in

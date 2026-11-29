@@ -35,7 +35,7 @@ target was scanned.
 | Mobile iOS export | Expo bundle export | Passed; output: `evidence/tests/mobile-ios-export-rerun.txt` |
 | Workspace production build | Shared, server, admin, storefront | Passed; admin emitted a 904 kB minified-chunk warning; output: `evidence/tests/workspace-build-rerun.txt` |
 | Full npm audit (2026-11-26 historical) | All workspaces | 23 findings: 0 critical, 1 high, 22 moderate |
-| Full npm audit (2026-11-29) | All workspaces | 23 findings: 0 critical, 1 high, 22 moderate; corrected Security Audit gate fails on the unresolved high finding. Raw JSON: `security/npm-audit-enforcement-2026-11-29.json` |
+| Full npm audit (2026-11-29) | All workspaces | 25 findings: 0 critical, 1 high, 24 moderate; exact image-size exception passes gate pending owner review. Raw JSON: `security/npm-audit-enforcement-2026-11-29.json` |
 | Production npm audit (2026-11-26) | All production dependencies | 21 findings: 0 critical, 1 high, 20 moderate |
 | Server production audit (2026-11-26) | Server workspace | 0 findings |
 | SonarCloud Quality Gate | Pull request #17, workflow run 45794682540 | Passed: new-code coverage 96.9% (80% minimum), duplicated-line density 0.0% (3% maximum), and 100% of security hotspots reviewed |
