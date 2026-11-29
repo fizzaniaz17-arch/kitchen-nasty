@@ -1,8 +1,11 @@
 'use strict';
 
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { REQUIRED_CHECKS, evaluateDeploymentGate } = require('../scripts/deployment-gate.cjs');
+const { REQUIRED_CHECKS, evaluateDeploymentGate, runCli } = require('../scripts/deployment-gate.cjs');
 
 const TARGET_SHA = '2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3';
 const OTHER_PR_SHA = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
@@ -95,4 +98,28 @@ test('allows deployment when Member 2 check is verified in-workflow on exact tag
   });
   assert.equal(result.allowed, true);
   assert.equal(result.failures.length, 0);
+});
+
+test('runCli reads check-runs.json and statuses.json from cwd and enforces fail-closed exit codes', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'deploy-gate-'));
+  const origCwd = process.cwd();
+  try {
+    process.chdir(tmpDir);
+    const runs = allPassingRuns(TARGET_SHA).filter((r) => r.name !== 'SonarCloud Code Analysis');
+    fs.writeFileSync('check-runs.json', JSON.stringify(runs));
+    fs.writeFileSync('statuses.json', JSON.stringify([{ context: 'SonarCloud Code Analysis', state: 'success' }]));
+    const passCode = runCli(['node', 'deployment-gate.cjs', '--sha', TARGET_SHA, '--main-ancestor', 'true']);
+    assert.equal(passCode, 0);
+
+    fs.writeFileSync('statuses.json', JSON.stringify([{ context: 'SonarCloud Code Analysis', state: 'failure' }]));
+    const failCode = runCli(['node', 'deployment-gate.cjs', '--sha', TARGET_SHA, '--main-ancestor', 'true']);
+    assert.equal(failCode, 1);
+
+    fs.writeFileSync('check-runs.json', '{bad-json');
+    const errCode = runCli(['node', 'deployment-gate.cjs', '--sha', TARGET_SHA, '--main-ancestor', 'true']);
+    assert.equal(errCode, 2);
+  } finally {
+    process.chdir(origCwd);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

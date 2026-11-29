@@ -110,8 +110,6 @@ jobs:
           node scripts/deployment-gate.cjs \
             --sha "${TARGET_SHA}" \
             --main-ancestor true \
-            --check-runs check-runs.json \
-            --statuses statuses.json \
             --workflow-verified "Member 2 / Reservation API (PostgreSQL)"
 
   build-and-push:
