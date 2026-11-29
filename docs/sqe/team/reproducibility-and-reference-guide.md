@@ -13,9 +13,10 @@
 | **Upstream Repository** | https://github.com/mighty840/kitchenasty |
 | **License** | MIT (`LICENSE`) |
 | **Exact Upstream Baseline Commit** | `d6af7237e9569ebeab19ccab375362f9d144e25e` (`chore: release 0.3.2 (#63)`) |
-| **Team `main` HEAD (Latest Verified)** | `d2b85bbeab997c4875861ed7930826e8f5cbcd1f` (`Merge pull request #43`) |
+| **Team `main` HEAD (Latest Verified before Team Reconciliation)** | `2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3` (`Merge pull request #46`) |
+| **Prior `main` Integration Checkpoints** | `d2b85bbeab997c4875861ed7930826e8f5cbcd1f` (PR #43), `1d4e30e9f7fba790d5583f2e0ac2677c50f03d48` (PR #44) |
 | **Historical `main` Pre-Integration** | `9b4ff76b113878d754cfd73e1b5ef04e08cbf9f1` (`Merge pull request #28`) |
-| **Latest Member 1 Quality Gates Run** | https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46165315180 |
+| **Latest Member 1 Quality Gates Run (PR #46)** | https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46268378696 (prior `main` run: https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46165315180) |
 
 ---
 
@@ -108,11 +109,11 @@ npm run db:reset -w packages/server
 | Workflow / Config File | Purpose & Gates |
 | :--- | :--- |
 | [`.github/workflows/member1-quality.yml`](../../.github/workflows/member1-quality.yml) | Runs `Member 1 / 100% Coverage`, `Member 1 / Mutation 60%`, `Member 1 / Custom Mutations` (CM-A & CM-B), `Member 1 / Sonar Quality Gate`, and the required aggregator `Member 1 / Required` (no `continue-on-error` or `\|\| true`). |
-| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Runs `Lint`, `Unit Tests`, `Integration Tests`, `E2E Tests`, `Security Audit`, and `Build`. |
+| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Runs `Lint`, `Unit Tests`, `Integration Tests`, `E2E Tests`, `Security Audit` (fail-closed `scripts/security-audit-gate.cjs`), and `Build`. |
 | [`.github/workflows/mobile.yml`](../../.github/workflows/mobile.yml) | Builds Android and iOS bundles (`Build Android Bundle`, `Build iOS Bundle`). |
-| [`.github/workflows/demo.yml`](../../.github/workflows/demo.yml) & [`docs.yml`](../../.github/workflows/docs.yml) | Demo deployment and documentation site workflows. |
+| [`.github/workflows/demo.yml`](../../.github/workflows/demo.yml) & [`docs.yml`](../../.github/workflows/docs.yml) | Fail-closed deployment gating (`scripts/deployment-gate.cjs`: verifies `origin/main` ancestry, Member 2 PostgreSQL verification on the tagged commit, and all 9 required checks on the exact tagged SHA before `build-and-push`/`deploy`) and documentation workflow. |
 | [`sonar-project.properties`](../../sonar-project.properties) | Defines SonarCloud source/test roots, exclusions, and LCOV coverage paths (`packages/server/coverage/sonar/lcov.info`, `packages/storefront/coverage/sonar/lcov.info`). |
-| `.github/workflows/member2-api.yml` *(on PR #32)* | Runs `Member 2 / Reservation API (PostgreSQL)` against Docker PostgreSQL 16. |
+| [`.github/workflows/member2-api.yml`](../../.github/workflows/member2-api.yml) | Runs `Member 2 / Reservation API (PostgreSQL)` against Docker PostgreSQL 16 on PRs and `workflow_dispatch` (and is re-executed on tagged commits by `demo.yml`). |
 
 ---
 
@@ -129,6 +130,8 @@ npm run db:reset -w packages/server
 - **Regression:** Controlled change reducing maximum party size from `.max(50)` to `.max(40)`.
 - **Pipeline Block Proof:** `Member 1 / Required` failed and repository ruleset enforcement blocked merging. PR #6 was subsequently merged after restoring the gate. Evidence: [`docs/sqe/member-1/evidence/blocked-pr-red.txt`](../member-1/evidence/blocked-pr-red.txt), [`pr6-member1-blocked-run-1eedc87.png`](../member-1/screenshots/pr6-member1-blocked-run-1eedc87.png).
 
-### C. Latest Verified `main` Integration (**PR #38** / `50840139811b5e2cbc3047dd8a1d02285abfb260`)
-- **Member 1 Quality Gates:** https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830 — **PASSED** (124/124 tests, 100% coverage, 71.24% mutation score, CM-A & CM-B killed, Sonar Quality Gate PASSED).
-- **Member 2 PostgreSQL Suite:** 485/485 passed, 305/305 generated cases executed once, 7/7 generator checks passed, 10/10 local Playwright passed.
+### C. Latest Verified `main` Integration (**PR #38** / `50840139811b5e2cbc3047dd8a1d02285abfb260` -> **PR #46** / `2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3`)
+- **Member 1 Quality Gates:** https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46139889830 & https://github.com/fizzaniaz17-arch/kitchen-nasty/actions/runs/46268378696 — **PASSED** (124/124 tests, 100% coverage, 71.24% mutation score, CM-A & CM-B killed, Sonar Quality Gate PASSED).
+- **Member 2 PostgreSQL Suite:** 485/485 passed, 305/305 generated cases executed once, 7/7 generator checks passed, 10/10 local Playwright passed (generic HTTP 500 expectations reconciled in PR #46).
+- **Member 3 Security Enforcement (PR #46):** Removed `npm audit || true` bypass; enforced `scripts/security-audit-gate.cjs` (`0` critical, `1` high `image-size@1.2.1` temporary exception expiring `2026-12-29` pending repository-owner review, `24` moderate); generic HTTP 500 error-disclosure fix (`packages/server/src/app.ts`); 14/14 GitHub Actions jobs + SonarCloud passed (`92.8%` new-code coverage, Security & Reliability **A**, `165/165` general E2E).
+- **Deployment Quality-Gate Enforcement:** `.github/workflows/demo.yml` enforces `origin/main` ancestry, tagged-commit Member 2 PostgreSQL verification, and exact-SHA 9-check verification via `scripts/deployment-gate.cjs` (`tests/deployment-gate.test.js`, evidence in [`docs/sqe/member-1/evidence/deployment-gate-validation.txt`](../member-1/evidence/deployment-gate-validation.txt)).

@@ -57,7 +57,7 @@ The SQE project focuses exclusively on the **Reservations** subsystem connecting
 |---|---|---|---|
 | **White-Box Unit & Mutation** | Controller unit tests, Statement/Branch coverage, MCC/MC/DC, Stryker mutation analysis, manual CFG / cyclomatic complexity. | Vitest, `@vitest/coverage-v8`, `@stryker-mutator/core` | **Member 1** |
 | **API & Black-Box Specification** | 485 PostgreSQL API test suite (historical baseline: 382), 305 generated EP/BVA test cases (7/7 generator checks), defect register, constraint shift demos. | Vitest, Node.js scripts, Docker PostgreSQL | **Member 2** |
-| **System, Non-Functional & Security** | Browser E2E journeys (Playwright), accessibility (axe/Lighthouse), security headers (CSP/HSTS), dependency audit, PostgreSQL recovery. | Playwright, Nginx, k6, ZAP | **Member 3** |
+| **System, Non-Functional & Security** | 23/23 scoped Playwright tests (keyboard nav, validation/resubmission), Lighthouse accessibility (0.88 -> 1.00), axe (2 -> 0), ZAP (62 alerts / 9 groups, 0 High), 5/5 RBAC tests, k6 (4x60s, p95 75.38–266.21 ms, 0% unexpected failures), automated PostgreSQL recovery test, generic HTTP 500 error-handling & enforced `npm audit` gate (PR #46). | Playwright, Lighthouse, axe-core, OWASP ZAP, k6, Node.js, PostgreSQL | **Member 3** |
 
 ---
 
@@ -84,7 +84,10 @@ Formula: **Expected Effort $E = \frac{O + 4M + P}{6}$**
 | Security, Audit & Recovery | Member 3 | 14 hrs | 22 hrs | 38 hrs | 23.3 hrs | *Not recorded contemporaneously* | **Pending member confirmation** |
 | Test Management & Final Report | Shared | 10 hrs | 16 hrs | 28 hrs | 17.0 hrs | *Not recorded contemporaneously* | **Pending member confirmation** |
 
-> *Note on Academic Rigor:* Per project instructions, actual student effort hours were not tracked in a contemporaneous clocking tool during execution. The team declares them as **Pending member confirmation** rather than inventing artificial retrospective numbers.
+> *Note on Academic Rigor:* Per-work-package actual hours were not tracked in a contemporaneous clocking tool during execution and are therefore not fabricated above. Confirmed member-level retrospective effort totals and AI-use declarations are recorded below:
+> - **Member 1 — Fizza Fatima (`24i-3076`):** ~40 hours retrospective effort. AI tools: ChatGPT and Antigravity (all AI-assisted work reviewed and verified; prompt history retained in Antigravity conversations).
+> - **Member 2 — Irtaza Abid (`24i-3085`):** 37 hours retrospective effort (`12 + 12 + 5 + 8`). AI tools: ChatGPT Plus and Codex (all AI-assisted work reviewed and verified; retained conversations: `Part 1: SQE PROJECT`, `Part 2: SQE PROJECT`, `Codex SQE PROJECT`).
+> - **Member 3 — Hamza Ahmad (`24i-3104`):** ~25–30 hours retrospective effort across five days. AI tools: GitHub Copilot and ChatGPT (AI-assisted work reviewed; prompt history retained).
 
 ---
 
