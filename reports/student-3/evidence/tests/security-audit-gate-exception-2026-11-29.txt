@@ -2,8 +2,8 @@ Member 3 PR #46 security gate remediation evidence
 Date: 2026-11-29
 
 Commands:
-  node scripts/security-audit-gate.test.js
-  npx c8 --include scripts/security-audit-gate.cjs --reporter=lcov --reports-dir=scripts/coverage/sonar node scripts/security-audit-gate.test.js
+  node --test tests/security-audit-gate.test.js
+  npx c8 --include scripts/security-audit-gate.cjs --reporter=lcov --reports-dir=scripts/coverage/sonar node --test tests/security-audit-gate.test.js
   npm audit --json
 
 Gate test result:
@@ -16,7 +16,7 @@ Current unfiltered audit result (raw JSON retained in npm-audit-enforcement-2026
   Gate result: pass with the exact temporary exception. Owner review remains pending; no approval record is claimed. Expiry: 2026-12-29.
 
 Measured gate source coverage from c8 LCOV:
-  90 of 94 lines covered (95.7%); 60 of 67 branches covered (89.6%).
+  91 of 95 lines covered (95.8%); 62 of 69 branches covered (89.9%).
   The LCOV file is regenerated in CI at scripts/coverage/sonar/lcov.info and imported into SonarCloud.
 
 The npm audit JSON is complete and unfiltered. The workflow uploads both raw JSON and stderr as the npm-audit-report artifact on every run.

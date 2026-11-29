@@ -45,7 +45,7 @@ if (
   policy.status !== 'proposed-for-repository-owner-review' ||
   exception?.package !== 'image-size' || exception?.version !== '1.2.1' ||
   exception?.expiresOn !== '2026-12-29' ||
-  JSON.stringify([...new Set(exception?.advisories ?? [])].sort()) !== JSON.stringify(expectedAdvisories) ||
+  JSON.stringify([...new Set(exception?.advisories ?? [])].sort((a, b) => a.localeCompare(b))) !== JSON.stringify(expectedAdvisories) ||
   exception?.dependencyPath !== 'packages/mobile > expo@52.x > react-native@0.76.7 > @react-native/community-cli-plugin@0.76.7 > metro@0.81.5 > image-size@1.2.1'
 ) {
   fail('exception policy is invalid or has drifted from its exact approved scope.');
@@ -57,14 +57,15 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || asOf > exception.expiresOn) {
 }
 
 const lockPackages = lock?.packages;
-const exactLockScope = lockPackages &&
-  lockPackages['packages/mobile']?.dependencies?.expo?.startsWith('~52.') &&
+const exactLockScope = Boolean(
+  lockPackages?.['packages/mobile']?.dependencies?.expo?.startsWith('~52.') &&
   lockPackages['packages/mobile']?.dependencies?.['react-native'] === '0.76.7' &&
   lockPackages['node_modules/@react-native/community-cli-plugin']?.version === '0.76.7' &&
   lockPackages['node_modules/@react-native/community-cli-plugin']?.dependencies?.metro?.startsWith('^0.81.') &&
   lockPackages['node_modules/metro']?.version === '0.81.5' &&
   lockPackages['node_modules/metro']?.dependencies?.['image-size']?.startsWith('^1.') &&
-  lockPackages['node_modules/image-size']?.version === '1.2.1';
+  lockPackages['node_modules/image-size']?.version === '1.2.1',
+);
 if (!exactLockScope) fail('lockfile does not match the exact Expo 52 / Metro 0.81.5 exception path.');
 
 const highCritical = Object.entries(report.vulnerabilities).filter(([, vulnerability]) =>
@@ -75,7 +76,7 @@ const observedAdvisories = (imageSizeFinding?.via ?? [])
   .filter((item) => item && typeof item === 'object')
   .map((item) => item.url?.match(/GHSA-[\w-]+$/)?.[0])
   .filter(Boolean)
-  .sort();
+  .sort((a, b) => a.localeCompare(b));
 const imageSizeMatches = imageSizeFinding?.severity === 'high' &&
   imageSizeFinding?.nodes?.length === 1 && imageSizeFinding.nodes[0] === 'node_modules/image-size' &&
   JSON.stringify(observedAdvisories) === JSON.stringify(expectedAdvisories);

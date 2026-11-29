@@ -123,7 +123,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify security audit gate behavior
-        run: node scripts/security-audit-gate.test.js
+        run: node --test tests/security-audit-gate.test.js
       - name: Run npm audit and enforce high and critical findings
         shell: bash
         run: |

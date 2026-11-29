@@ -103,7 +103,7 @@ jobs:
       - name: Generate admin coverage
         run: node node_modules/vitest/vitest.mjs run --coverage --config vitest.config.ts --coverage.reporter=lcov --coverage.reportsDirectory=coverage/sonar --root packages/admin
       - name: Generate security audit gate coverage
-        run: npx c8 --include scripts/security-audit-gate.cjs --reporter=lcov --reports-dir=scripts/coverage/sonar node scripts/security-audit-gate.test.js
+        run: npx c8 --include scripts/security-audit-gate.cjs --reporter=lcov --reports-dir=scripts/coverage/sonar node --test tests/security-audit-gate.test.js
       - name: Normalize LCOV paths
         run: |
           sed -i 's#^SF:src/#SF:packages/server/src/#' packages/server/coverage/sonar/lcov.info

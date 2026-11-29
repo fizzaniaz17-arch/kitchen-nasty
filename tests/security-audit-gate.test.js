@@ -3,9 +3,10 @@ const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { test } = require('node:test');
 
-const gatePath = path.join(__dirname, 'security-audit-gate.cjs');
-const exceptionPath = path.join(__dirname, 'security-audit-exception.json');
+const gatePath = path.join(__dirname, '../scripts/security-audit-gate.cjs');
+const exceptionPath = path.join(__dirname, '../scripts/security-audit-exception.json');
 const expectedAdvisories = ['GHSA-w3rx-r6r6-pgpr', 'GHSA-5p2g-fcmc-qvqq'];
 const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'security-audit-gate-'));
 
@@ -58,7 +59,8 @@ function runGate({ report = makeReport(), lock = makeLock(), policy, asOf = '202
   });
 }
 
-try {
+test('the security audit gate permits only its exact temporary exception', () => {
+  try {
   const allowed = runGate();
   assert.equal(allowed.status, 0, `exact temporary exception should pass: ${allowed.stderr}`);
   assert.match(allowed.stdout, /owner review is pending/);
@@ -82,7 +84,8 @@ try {
   policy.exception.advisories = ['GHSA-w3rx-r6r6-pgpr'];
   assert.notEqual(runGate({ policy }).status, 0, 'modified or overbroad exception policy must fail');
 
-  process.stdout.write('Security audit gate verification passed: exact exception, unmatched/expired/drifted scope, other high, critical, malformed, and incomplete reports checked.\n');
-} finally {
-  fs.rmSync(temporaryDirectory, { recursive: true, force: true });
-}
+    process.stdout.write('Security audit gate verification passed: exact exception, unmatched/expired/drifted scope, other high, critical, malformed, and incomplete reports checked.\n');
+  } finally {
+    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  }
+});
