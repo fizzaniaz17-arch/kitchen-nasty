@@ -1,91 +1,37 @@
-﻿# Student 3 Final Contribution Report
+# Student 3 Final Contribution Report
 
-## Role and scope
+**Student:** Hamza Ahmad — 24i-3104
+**Reconciliation date:** 2026-11-29
 
-Student 3 focused on software quality evaluation, browser automation, security investigation, dependency review, recovery testing, and quality documentation for the KitchenAsty project.
+## Completed individual work
 
-The work was intended to evaluate the existing application and document findings without claiming that unperformed tests had passed.
+- Completed and traced customer reservation (UC-S3-01) and staff reservation management (UC-S3-02) success, alternative, and exception flows in [`use-cases.md`](use-cases.md). The matrix distinguishes API/database-backed checks from mocked UI checks and identifies when state must remain unchanged.
+- Corrected flow assertions and added a real database-backed customer reservation path that first proves the past-date business-rule rejection, corrects the date, creates one record, and verifies staff status management against the same record.
+- Added/strengthened two usability tasks. The customer task has keyboard-only Tab navigation, form completion, Enter submission, and a confirmation check. The staff task confirms a synthetic pending reservation in a mocked browser flow and verifies the PATCH intent and displayed state.
+- Final scoped Playwright run: **23 passed, 0 failed**. Log: `evidence/tests/member3-final-playwright-2026-11-29.txt`. The automated scans cover the customer reservation form and staff reservation list/detail. Screenshots are under `screenshots/`.
+- Verified customer reservation accessibility before/after evidence: Lighthouse accessibility 0.88→1.00, best practices 0.74 unchanged, SEO 0.82 unchanged; axe violations 2→0. The two tool reports describe the same missing label association root cause. Admin screens have post-fix reports only; no historical admin baseline was found, so no improvement claim is made. See [`accessibility.md`](accessibility.md).
+- Proxied customer and staff workflows through local OWASP ZAP 2.17.0 in passive mode. The captured session had 57 raw alert instances in 9 groups, with no high findings; customer POST (business-rule 400 and successful 201) and staff GET/PATCH traffic were observed. No active scan or production target was used. Details and limitations: [`security.md`](security.md).
+- Verified role decisions: unauthenticated list 401; staff list 200; customer staff-list 403; customer update and delete 403 with staff read-back showing unchanged data; customer own-reservations 200. Evidence: `evidence/tests/member3-rbac-2026-11-29.txt`.
+- Reconciled dependency findings: current full tree has 23 findings (0 critical, 1 high, 22 moderate); combined production dependencies 21 (0 critical, 1 high, 20 moderate); server production workspace 0. The high `image-size` finding is conditional Metro development/build-time DoS exposure. Proposed major-version fixes were not applied; shared CI audit bypass remains explicitly out of scope.
+- Ran four same-build, same-machine, same-seeded-data 60-second k6 runs on reservation availability: 1 VU twice and 5 VUs twice. p95 ranged 75.38–266.21 ms against <800 ms; failed requests were 0% against <1%. The deliberately paced 13/31 request samples are a local baseline, not a capacity test. Raw summaries and logs are indexed in [`evidence-index.md`](evidence-index.md).
+- Added a disposable PostgreSQL outage/retry scenario. During outage, create returned controlled 500 and persisted zero matching rows; after recovery, retry returned 201 and exactly one row; retry with the same idempotency key returned the same ID without duplication. Runner and evidence: [`recovery.md`](recovery.md).
 
-## Contributions
+## Personal declaration (self-reported by Hamza)
 
-### 1. Browser automation and functional testing
+- Retrospective effort: **5–6 hours per day for 5 days, approximately 25–30 hours**.
+- AI tools: **GitHub Copilot and ChatGPT**, used as assistants. Hamza reports reviewing the output and discussing problems with the AI.
+- Prompt/conversation history: **retained in the AI tools**.
+- Local-only submission files: Hamza reports that everything is pushed to GitHub and no reports or submission files remain only on his local computer. The repository was independently inspected for the individual evidence in this PR. The final group PDF and repository ZIP belong to Member 2 and were not generated or modified here.
 
-Recovered the local Docker engine and prepared a dedicated `student3_e2e`
-database inside the isolated `student3-recovery-pg` PostgreSQL container.
-Applied all seven migrations and seeded synthetic data without using the
-shared `kitchenasty-db` service or volume.
+## Limitations and coordination items
 
-The final local single-worker Playwright run executed all 142 tests against
-that database: 138 passed and four existing Member 1 reservation tests failed
-after timing out on clicks of a disabled `Book Table` button. The latest
-GitHub Actions E2E run passed all 142 tests. The four reservation tests and
-Member 1 functionality were not modified. The focused navigation rerun
-passed 6/6, including the Elegant mobile menu's keyboard/state behavior; the
-separate targeted security/navigation run passed 9/9. Logs are retained under
-`evidence/tests/`.
+- Lighthouse reservation-form raw reports are historical captures from 2026-11-21, preserved with their original dates; current Playwright axe scans passed on 2026-11-29.
+- ZAP used local Vite development servers, not production Nginx. The incomplete CSP alert needs a resource-aware deployment policy review. Passive scanning does not prove exploitability.
+- k6's low request count and pacing limit statistical confidence and load intensity.
+- Full dependency audit findings remain, including one high and 22 moderate advisories. Compatibility review is needed before major dependency upgrades.
+- The shared `npm audit --audit-level=high || true` bypass and tag-triggered deployment workflow were not changed. They remain for the later team-coordinated phase.
+- Earlier repository evidence includes historical CI and project-wide tests; this reconciliation's definitive scoped run is the 24/24 log above. Hosted PR checks and merge status are recorded in the handoff after CI completes.
 
-### 2. Security evaluation
+## Evidence and reproduction
 
-Reviewed dependency audit findings and documented remediation decisions. Evaluated security headers and social-authentication token handling.
-
-The 2026-11-26 npm audit reported 23 findings in the full dependency tree
-(0 critical, 1 high, 22 moderate), 21 in the combined production dependency
-tree (0 critical, 1 high, 20 moderate), and zero in the server production
-workspace. The high `image-size` finding is a conditional Metro development
-and build-time denial-of-service risk. The audit's Expo 58 and i18next 27
-fixes are semver-major updates; no dependency upgrades were made.
-
-Nine targeted security/navigation Playwright browser tests passed.
-
-### 3. Database recovery
-
-Performed recovery testing using an isolated PostgreSQL 16 container and synthetic records. Tested migration deployment, database interruption, reconnection, backup, restore, and foreign-key integrity.
-
-The original reservation and its relations remained available after recovery and restore. The shared project database was not used or modified.
-
-Detailed results are in `recovery.md`.
-
-### 4. Test execution and build validation
-
-Shared tests passed 17/17, server unit tests 60/60, server integration tests
-344/344, and storefront Vitest coverage tests 18/18 across three files. The
-full server coverage run passed 463 tests across 29 files and generated the
-configured Sonar LCOV input. The storefront production build passed after
-the shared mobile-header controls extraction. The latest GitHub Actions run
-passed all 142 Playwright tests, workspace builds, lint/type checks, server
-tests, and security audit. SonarCloud passed its Quality Gate with 96.9%
-new-code coverage, 0.0% duplicated-line density, and 100% security-hotspot
-review. Mobile TypeScript checking and Android/iOS Expo bundle exports
-passed. The admin build emitted a 904 kB minified JavaScript chunk warning.
-Fresh and historical logs are under `evidence/tests/`.
-
-### 5. Documentation and evidence
-
-Prepared test plans, use-case documentation, repository analysis, security findings, recovery results, and final contribution records. Supporting logs, audit JSON files, screenshots, and recovery evidence are retained under `reports/student-3` and `docs/sqe/student-3`.
-
-## Outstanding items
-
-- The four Member 1 reservation tests failed in the local isolated run but
-  passed in the latest GitHub Actions run (142/142). Their code and tests were
-  not modified; this local/CI discrepancy is documented.
-- Local Sonar and lint commands were unavailable because the local scanner,
-  token, and ESLint executable were not present. The configured CI lint,
-  TypeScript, and Sonar checks passed; Sonar's new-code coverage was 96.9%
-  and duplication was 0.0%.
-- The npm audit reports 23 full-tree findings and 21 combined production
-  findings. Proposed Expo 58 and i18next 27 fixes are semver-major; npm 10's
-  audit-fix dry run failed internally, so no dependency changes were made.
-- Review the four medium CSP alerts against a production resource inventory
-  and deployment CSP. ZAP scanned Vite development mode, not the Nginx build.
-- ESLint was not yet rerun during this final verification.
-
-## Conclusion
-
-The contribution provides measured accessibility and performance results,
-passive local security evidence, dependency analysis, isolated PostgreSQL
-recovery results, and verified CI results. The latest branch CI passed all
-142 Playwright tests, builds, lint/type checks, and server checks; SonarCloud
-passed its Quality Gate. Four Member 1 reservation tests still failed in the
-local isolated run, so that discrepancy remains documented without changing
-another member's scope. The CSP policy and remaining dependency advisories
-are also documented for review.
+See [`evidence-index.md`](evidence-index.md) for raw artifact locations, exact scripts, and reproduction commands. The final PR contains this report, evidence, and Member 3-owned test/documentation updates; it does not modify the final group PDF/ZIP.

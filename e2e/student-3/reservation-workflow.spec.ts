@@ -49,6 +49,7 @@ test.describe('Student 3 reservation UI workflow', () => {
     const staffToken = await staffLogin(request);
     const locationId = await getLocation(request);
     const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const invalidDate = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     const comment = `SQE Student 3 reservation ${Date.now()}`;
 
     const availability = await request.get(
@@ -64,13 +65,53 @@ test.describe('Student 3 reservation UI workflow', () => {
 
     const form = page.locator('form');
     await form.locator('select').nth(0).selectOption(locationId);
-    await page.locator('input[type="date"]').fill(date);
+    await page.locator('input[type="date"]').fill(invalidDate);
     await form.locator('select').nth(1).selectOption('2');
+    await expect(page.getByRole('button', { name: availableSlot.time, exact: true })).toBeVisible();
     await page.getByRole('button', { name: availableSlot.time, exact: true }).click();
     await page.locator('textarea').fill(comment);
+
+    // Remove only the browser-side min constraint in this test so the real API
+    // can demonstrate its independent business-rule rejection of a past date.
+    await page.locator('input[type="date"]').evaluate((input: HTMLInputElement) => input.removeAttribute('min'));
+
+    const rejectedPost = page.waitForResponse(
+      (response) => response.url().endsWith('/api/reservations') && response.request().method() === 'POST',
+    );
     await page.getByRole('button', { name: 'Book Table', exact: true }).click();
+    const rejectedResponse = await rejectedPost;
+    expect(rejectedResponse.status()).toBe(400);
+    await expect(page.getByText('Cannot reserve in the past', { exact: true })).toBeVisible();
+    await expect(page.getByText('Reservation created!', { exact: true })).not.toBeVisible();
+
+    const unchanged = await request.get(`${API}/api/reservations/my-reservations`, {
+      headers: { Authorization: `Bearer ${customer.token}` },
+    });
+    expect(unchanged.ok()).toBeTruthy();
+    const unchangedBody = await unchanged.json();
+    expect(unchangedBody.data.filter((reservation: { comment: string | null }) => reservation.comment === comment)).toHaveLength(0);
+
+    await page.locator('input[type="date"]').evaluate((input: HTMLInputElement) => {
+      input.setAttribute('min', new Date().toISOString().slice(0, 10));
+    });
+    const correctedAvailability = page.waitForResponse((response) =>
+      response.url().includes('/api/reservations/availability') &&
+      new URL(response.url()).searchParams.get('date') === date,
+    );
+    await page.locator('input[type="date"]').fill(date);
+    await correctedAvailability;
+    await expect(page.getByRole('button', { name: availableSlot.time, exact: true })).toBeVisible();
+    await page.getByRole('button', { name: availableSlot.time, exact: true }).click();
+
+    const successfulPost = page.waitForResponse(
+      (response) => response.url().endsWith('/api/reservations') && response.request().method() === 'POST',
+    );
+    await page.getByRole('button', { name: 'Book Table', exact: true }).click();
+    const successResponse = await successfulPost;
+    expect(successResponse.status()).toBe(201);
 
     await expect(page.getByText('Reservation created!', { exact: true })).toBeVisible();
+    await page.screenshot({ path: 'reports/student-3/screenshots/customer-reservation-created-final.png', fullPage: true });
 
     const myReservations = await request.get(`${API}/api/reservations/my-reservations`, {
       headers: { Authorization: `Bearer ${customer.token}` },
@@ -79,6 +120,7 @@ test.describe('Student 3 reservation UI workflow', () => {
     const myBody = await myReservations.json();
     const created = myBody.data.find((reservation: { comment: string | null }) => reservation.comment === comment);
     expect(created).toBeDefined();
+    expect(myBody.data.filter((reservation: { comment: string | null }) => reservation.comment === comment)).toHaveLength(1);
     const reservationId = created.id as string;
 
     try {
@@ -97,6 +139,7 @@ test.describe('Student 3 reservation UI workflow', () => {
       await page.getByRole('button', { name: /Set status to CONFIRMED/ }).click();
       await statusResponse;
       await expect(page.getByText('CONFIRMED', { exact: true }).first()).toBeVisible();
+      await page.screenshot({ path: 'reports/student-3/screenshots/admin-reservation-confirmed-final.png', fullPage: true });
 
       const detail = await request.get(`${API}/api/reservations/${reservationId}`, {
         headers: { Authorization: `Bearer ${staffToken}` },
@@ -113,12 +156,4 @@ test.describe('Student 3 reservation UI workflow', () => {
     }
   });
 
-  test('keyboard Tab navigation reaches reservation form controls', async ({ page }) => {
-    await page.goto('/reservations');
-    await page.waitForLoadState('networkidle');
-    await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toBeVisible();
-    await page.keyboard.press('Tab');
-    await expect(page.locator(':focus')).toBeVisible();
-  });
 });

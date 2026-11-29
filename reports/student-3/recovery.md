@@ -1,5 +1,21 @@
 # Student 3 PostgreSQL Recovery Report
 
+## Automated state-changing outage/retry (2026-11-29)
+
+Added executable scenario: [`tests/student-3/recovery/recovery.mjs`](../../tests/student-3/recovery/recovery.mjs). The recorded successful run is [`automated-recovery-1795945722035-19432.jsonl`](./recovery-evidence/automated-recovery-1795945722035-19432.jsonl).
+
+The runner starts a dedicated disposable PostgreSQL 16 container bound to loopback, deploys all 10 checked-in migrations, inserts a synthetic customer and location, and starts a local API with generated JWT and idempotency-encryption keys. After warming the API, it stops only that container and POSTs a state-changing reservation request. Observed: HTTP 500 while PostgreSQL is stopped; API process remains alive; after restart and API reconnection the matching reservation count is 0; retry returns HTTP 201 and the count becomes exactly 1; repeating the same request with the same idempotency key returns the same reservation ID and the count remains 1. Test fixture rows and the container are removed in cleanup. The log omits generated credentials.
+
+Environment: Windows, Node v22.23.0, Prisma 5.22.0, PostgreSQL 16 Alpine, Docker Desktop 29.8.2. The default ports 55439 and 3309 were occupied, so this execution used loopback ports 55442 and 3319. Reproduce from repository root after `npm ci` and `npx prisma generate`:
+
+```powershell
+$env:STUDENT3_RECOVERY_DB_PORT = '55442'
+$env:STUDENT3_RECOVERY_API_PORT = '3319'
+node tests/student-3/recovery/recovery.mjs
+```
+
+The runner generates disposable credentials and reports the execution result to stdout and a timestamped JSONL file under `reports/student-3/recovery-evidence/`. It requires Docker access, free selected ports, and the `postgres:16-alpine` image (pulled if absent). It does not use the shared development database or deployment environment.
+
 ## Scope and safety
 
 Recovery testing used a new, isolated PostgreSQL 16 container named

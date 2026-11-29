@@ -70,3 +70,36 @@ The selected storefront screen improved from a Lighthouse 98/100 score to
 100/100 and from one axe violation to zero. The remaining axe gradient contrast
 checks are incomplete, not violations, and their actual endpoint contrast was
 recorded rather than inferred.
+
+## Reservation workflow screens (reconciled 2026-11-29)
+
+The reservation form and staff reservation screens have their own raw reports;
+the home-page comparison above is separate. The verified customer-reservation
+before/after pair is:
+
+| Tool and category | Before | After | Source |
+|---|---:|---:|---|
+| Lighthouse Accessibility | 0.88 | 1.00 | `lighthouse/reservation-before.json`, `lighthouse/reservation-after.json` |
+| Lighthouse Best Practices | 0.74 | 0.74 | Same Lighthouse reports |
+| Lighthouse SEO | 0.82 | 0.82 | Same Lighthouse reports |
+| axe-core violations | 2 | 0 | `accessibility/reservation-before.json`, `accessibility/reservation-after.json` |
+
+Lighthouse ran against `/reservations` on 2026-11-21 using HeadlessChrome
+157.0.0.0. Axe reports record two critical rules (`label`, `select-name`) on
+the same root cause: labels were visible but not associated with the location,
+date, party-size, and comment controls. This can prevent assistive technology
+users from identifying the controls and entering a reservation correctly.
+The fix added matching IDs and label associations in the customer form. The
+Lighthouse label/select-name audits and axe violations are therefore counted
+as one finding, not separate defects. The source form now exposes those labels.
+
+Post-fix Playwright axe scans cover the customer reservation page, staff
+reservation list, and staff reservation detail. Their retained reports are
+`accessibility/reservation-after.json`, `accessibility/admin-reservation-list.json`,
+and `accessibility/admin-reservation-detail.json`; each has zero violations.
+Lighthouse after reports also exist for the staff list and detail, with scores
+of 1.00 accessibility, 1.00 best practices, and 0.82 SEO for each screen.
+No genuine historical pre-fix Lighthouse or axe reports for those admin pages
+were found, so no admin before/after improvement is claimed. Findings and
+residual risks, including duplicated tool alerts, are catalogued in
+`usability-accessibility/accessibility-findings.md`.

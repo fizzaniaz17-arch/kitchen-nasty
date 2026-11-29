@@ -111,10 +111,53 @@ intentionally limited and needs a resource-aware CSP before a production
 security claim. The ZAP run itself used Vite development mode, so its HMR and
 cache observations are not representative of the built Nginx deployment.
 
+### Playwright workflows proxied through ZAP (2026-11-29)
+
+Playwright Chromium traffic was configured to pass through local OWASP ZAP
+2.17.0 while running against the isolated, seeded PostgreSQL verification
+database. The proxy session contains customer reservation form GET/POST
+traffic and staff reservation list/detail GET and status PATCH traffic. The
+customer browser workflow recorded the business-rule rejection (400),
+corrected create (201), and read-back. The staff workflow recorded the update
+request. Passive scanning completed with queue 0; no active scan was started.
+
+| Result | Count | Interpretation |
+|---|---:|---|
+| Raw passive alerts | 57 | Repeated per-request observations from development assets and workflow traffic. |
+| Distinct alert groups | 9 | Four medium CSP groups and five informational groups; no high alerts. |
+| Customer workflow requests observed | 8 | Includes POST `/api/reservations` with 400 and 201 outcomes, availability, and own-reservation reads. |
+| Staff workflow requests observed | 4 | Includes list/detail reads and PATCH `/api/reservations/{id}`. |
+
+The sanitized findings and observed methods/paths are retained in
+`evidence/security/zap-workflows-raw.json`; Playwright output is
+`evidence/tests/member3-zap-workflows-2026-11-29.txt`. The ZAP report excludes
+request headers and bodies so synthetic bearer tokens are not saved. Alert
+URLs have query strings removed. Findings point to the incomplete development
+CSP described above; they do not demonstrate an exploit. Traffic was limited
+to the authorized local application and test accounts.
+
+### Playwright access decisions
+
+The actual server-side decisions were exercised with Playwright's `request`
+fixture and local browser, using seeded test accounts:
+
+| Role/action | Expected | Observed | State result |
+|---|---:|---:|---|
+| Unauthenticated GET all reservations | 401 | 401 | No record change. |
+| Staff GET all reservations | 200 | 200; admin list opens | Read only. |
+| Customer GET all reservations | 403 | 403 | No record change. |
+| Customer PATCH reservation status | 403 | 403 | Staff read-back retained the original status and table assignment. |
+| Customer DELETE reservation | 403 | 403 | Staff read-back confirmed the row still exists. |
+| Customer GET own reservations | 200 | 200 | Customer-scoped read only. |
+
+Test source: `e2e/student-3/security-rbac.spec.ts`; output:
+`evidence/tests/member3-rbac-2026-11-29.txt`. The access matrix also links
+server middleware and route enforcement.
+
 ## Limitations
 
-- ZAP scanned only the local storefront development server, not production
-  Nginx or external systems.
+- ZAP's baseline and workflow runs used local Vite development servers, not
+  production Nginx or external systems.
 - Docker was started and database-backed E2E ran against the isolated
   `student3_e2e` database in the `student3-recovery-pg` container. The
   container uses a separate volume and localhost-only port 55432; the shared

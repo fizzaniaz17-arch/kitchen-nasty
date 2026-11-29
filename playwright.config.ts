@@ -34,7 +34,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: process.env.STUDENT3_STOREFRONT_URL || 'http://localhost:5174',
         ...(process.env.STUDENT3_ZAP_PROXY
-          ? { proxy: { server: process.env.STUDENT3_ZAP_PROXY } }
+          ? { proxy: { server: process.env.STUDENT3_ZAP_PROXY, bypass: process.env.STUDENT3_ZAP_PROXY_BYPASS || '<-loopback>' } }
           : {}),
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
@@ -51,13 +51,17 @@ export default defineConfig({
       timeout: 30000,
     },
     {
-      command: 'npm run dev:admin',
+      command: process.env.STUDENT3_ZAP_PROXY
+        ? 'npm run dev -w packages/admin -- --host 0.0.0.0'
+        : 'npm run dev:admin',
       url: 'http://localhost:5173',
       reuseExistingServer: !process.env.CI,
       timeout: 60000,
     },
     {
-      command: 'npm run dev:storefront',
+      command: process.env.STUDENT3_ZAP_PROXY
+        ? 'npm run dev -w packages/storefront -- --host 0.0.0.0'
+        : 'npm run dev:storefront',
       url: 'http://localhost:5174',
       reuseExistingServer: !process.env.CI,
       timeout: 60000,

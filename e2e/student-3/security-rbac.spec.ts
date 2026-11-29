@@ -78,6 +78,8 @@ test.describe.serial('Student 3 Defensive Security — Live RBAC Enforcement', (
     const listBody = await listRes.json();
     const targetId = listBody.data?.[0]?.id;
     expect(targetId).toBeTruthy();
+    const original = listBody.data[0] as { id: string; status: string; tableId: string | null };
+    expect(original.status).toBe('PENDING');
 
     const patchRes = await request.patch(`${API}/api/reservations/${targetId}`, {
       headers: { Authorization: `Bearer ${customerToken}` },
@@ -89,6 +91,13 @@ test.describe.serial('Student 3 Defensive Security — Live RBAC Enforcement', (
       headers: { Authorization: `Bearer ${customerToken}` },
     });
     expect(deleteRes.status()).toBe(403);
+
+    const afterRes = await request.get(`${API}/api/reservations/${targetId}`, {
+      headers: { Authorization: `Bearer ${staffToken}` },
+    });
+    expect(afterRes.status()).toBe(200);
+    const afterBody = await afterRes.json();
+    expect(afterBody.data).toMatchObject({ id: original.id, status: original.status, tableId: original.tableId });
   });
 
   test('5. Customer role is allowed to read their own reservations (200)', async ({ request }) => {

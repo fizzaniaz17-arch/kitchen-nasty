@@ -1,20 +1,7 @@
-# Student 3 Recovery Report
+# Student 3 Recovery Verification
 
-## Scope
+The automated state-changing outage and recovery scenario ran successfully on 2026-11-29 against a disposable local PostgreSQL 16 container with synthetic data. The API returned HTTP 500 while the database was stopped; the API process remained alive; after restart, the failed attempt left zero matching reservation rows; retry persisted exactly one row; a repeated request with the same idempotency key returned that same row and did not add a duplicate.
 
-Proposed controlled recovery scenario: stop the local PostgreSQL container,
-verify a database-backed reservation read fails safely, restart PostgreSQL,
-and verify API recovery and persistence of a synthetic reservation.
+The executable runner, reproduction command, environment details, limitations, and timestamped raw JSONL output are documented in [`reports/student-3/recovery.md`](../../reports/student-3/recovery.md). The run log is [`automated-recovery-1795945722035-19432.jsonl`](../../reports/student-3/recovery-evidence/automated-recovery-1795945722035-19432.jsonl).
 
-## Results
-
-**Not run yet.** The recovery interruption must be performed in the local
-test database only and will be reported after the controlled failure,
-restoration, and data-integrity checks execute. No recovery time or data
-integrity result is claimed at this stage.
-
-## Safety
-
-The database container is the local Compose service `postgres` with a
-dedicated `kitchenasty_pgdata` volume. Do not apply this procedure to any
-production or shared database.
+The earlier outage, reconnection, and backup/restore evidence remains historical and is described separately in the same report. It is not presented as a substitute for the new create-failure/retry sequence.
