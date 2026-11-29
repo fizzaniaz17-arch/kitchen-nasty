@@ -92,10 +92,18 @@ try {
   } catch (error) {
     record('dependency_failure_request', { controlledFailure: true, transportError: error.message });
   }
-  if (failureResponse) {
-    const body = await failureResponse.json().catch(() => null);
-    record('dependency_failure_request', { status: failureResponse.status, body });
-    if (failureResponse.status < 500) throw new Error(`Expected controlled server failure, got HTTP ${failureResponse.status}`);
+  if (!failureResponse) throw new Error('Expected an HTTP response while the database dependency was unavailable');
+  const failureBody = await failureResponse.json().catch(() => null);
+  const failureBodyText = JSON.stringify(failureBody);
+  const exposesInternals = /Prisma|node_modules|packages[\\/]|[A-Z]:[\\/]|invocation|library\.js/i.test(failureBodyText);
+  record('dependency_failure_request', {
+    status: failureResponse.status,
+    body: failureBody,
+    sensitiveDetailsReturned: exposesInternals,
+  });
+  if (failureResponse.status !== 500) throw new Error(`Expected controlled HTTP 500, got ${failureResponse.status}`);
+  if (failureBody?.error !== 'Internal Server Error' || exposesInternals) {
+    throw new Error(`HTTP 500 disclosed internal details: ${failureBodyText}`);
   }
   if (server.exitCode !== null) throw new Error(`API process exited during database outage (exit ${server.exitCode})`);
   await delay(500);

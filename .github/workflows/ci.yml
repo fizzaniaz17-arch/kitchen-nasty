@@ -122,8 +122,30 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Run npm audit
-        run: npm audit --audit-level=high || true
+      - name: Verify security audit gate behavior
+        run: node scripts/security-audit-gate.test.cjs
+      - name: Run npm audit and enforce high and critical findings
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json 2> npm-audit.stderr.txt
+          audit_status=$?
+          set -e
+          echo "npm audit exit status: ${audit_status}"
+          if [ "${audit_status}" -gt 1 ]; then
+            echo "npm audit command failed before producing a usable report."
+            exit "${audit_status}"
+          fi
+          node scripts/security-audit-gate.cjs npm-audit.json
+      - name: Upload full npm audit output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-report-${{ github.run_id }}
+          path: |
+            npm-audit.json
+            npm-audit.stderr.txt
+          if-no-files-found: warn
 
   build:
     name: Build

@@ -16,6 +16,12 @@ node tests/student-3/recovery/recovery.mjs
 
 The runner generates disposable credentials and reports the execution result to stdout and a timestamped JSONL file under `reports/student-3/recovery-evidence/`. It requires Docker access, free selected ports, and the `postgres:16-alpine` image (pulled if absent). It does not use the shared development database or deployment environment.
 
+## Error-disclosure regression follow-up (2026-11-29)
+
+Review of the original outage response found that the Express error handler returned `err.message` outside production. The earlier raw recovery log therefore contains a Prisma invocation and local source path in the HTTP 500 body. The handler now returns only `Internal Server Error` for unhandled 5xx responses in every environment and still calls the existing structured `logger.error({ err }, 'Unhandled error')` path. A regression test verifies the response is generic and that the internal logger receives the original error.
+
+The recovery runner now asserts HTTP 500, checks that the response contains no Prisma, `node_modules`, workspace path, or invocation details, and still verifies API liveness, zero partial rows, successful retry, and one-row idempotent repeat. Latest passing output: [`automated-recovery-1795956281061-14320.jsonl`](./recovery-evidence/automated-recovery-1795956281061-14320.jsonl), executed on loopback ports 55523 (PostgreSQL) and 3321 (API). The focused server regression tests passed 5/5; output is [`security-error-disclosure-regression.txt`](./evidence/tests/security-error-disclosure-regression.txt).
+
 ## Scope and safety
 
 Recovery testing used a new, isolated PostgreSQL 16 container named

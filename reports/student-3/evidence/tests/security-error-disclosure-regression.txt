@@ -1,0 +1,8 @@
+
+ RUN  v4.1.12 D:/SQE/SQE Project/kitchen-nasty-security/packages/server
+
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  17:45:23
+   Duration  6.91s (transform 2.73s, setup 0ms, import 12.45s, tests 124ms, environment 2ms)

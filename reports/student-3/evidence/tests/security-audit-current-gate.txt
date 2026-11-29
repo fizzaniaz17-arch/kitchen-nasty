@@ -1,0 +1,4 @@
+npm audit findings: 0 critical, 1 high, 22 moderate, 0 low, 0 info.
+Security Audit failed: high or critical vulnerabilities require a fix or approved narrow exception.
+
+Observed exit code: 1 (expected 1 because the current audit has one high finding).

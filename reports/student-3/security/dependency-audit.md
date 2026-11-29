@@ -10,6 +10,7 @@ This report reconciles the **pre-remediation baseline** dependency audit (`npm-a
 | **Post-remediation (PR #7, 2026-11-22)** | `reports/student-3/security/npm-audit-final.json` | 0 | 1 | 21 | 0 | **22** |
 | **Server production workspace (PR #7)** | `reports/student-3/security/npm-audit-server-production-final.json` | 0 | 0 | 0 | 0 | **0** |
 | **Integration branch `npm install` (2026-11-27)** | `npm install` on `integration/final-sqe-submission` | 0 | 1 | 22 | 0 | **23** |
+| **Team security branch (2026-11-29)** | `npm audit --json` in isolated current worktree | 0 | 1 | 22 | 0 | **23** |
 
 ---
 
@@ -33,7 +34,7 @@ This report reconciles the **pre-remediation baseline** dependency audit (`npm-a
 
 | Package / Path | Severity | Scope | Reason Unresolved & Residual Risk |
 |---|---|---|---|
-| `image-size@1.2.1` (via Expo 52 / Metro `0.81.5`) | High (1) | Mobile build/dev tooling | Fixed in `2.x`, which changes CommonJS export shape; Metro `0.81.5` invokes it as a function (`^1.0.2`). Forcing `2.x` breaks mobile bundling. Not reachable in `packages/server`. |
+| `image-size@1.2.1` (via Expo 52 / Metro `0.81.5`) | High package finding; two high advisories | Mobile build/dev tooling | GHSA-w3rx-r6r6-pgpr (ICNS) and GHSA-5p2g-fcmc-qvqq (JXL/HEIF) cover infinite-loop DoS. The advisory fix is `image-size` 2.0.3+, but 2.x CommonJS exports an object while Metro 0.81.5 calls `require('image-size')` as a function. Metro 0.83.8 removes the dependency with vendored parsers, but upgrading the Metro family outside the Expo 52 / RN 0.76 expected range is not treated as a compatible patch without full migration tests. Not reachable in `packages/server`. |
 | Expo 52 transitive chain (`glob@10.5.0`, `minimatch`, `uuid`) | Moderate (19–20) | Mobile build/tooling | Requires semver-major Expo SDK 58 upgrade; deferred to avoid breaking mobile compatibility. |
 | `i18next < 26.3.4` | Moderate (1) | Storefront/Admin i18n | Suggested fix (`27.2.9`) is semver-major; deferred. |
 | `@stryker-mutator/core` / `vitest-runner` | Moderate (2) | Dev-only mutation testing | No non-breaking fix available; not shipped in production. |
@@ -47,4 +48,6 @@ This report reconciles the **pre-remediation baseline** dependency audit (`npm-a
 ## Retained Evidence Files
 - Pre-remediation baseline: `reports/student-3/security/npm-audit.json` (89 findings) and `npm-audit-baseline.json`
 - Post-remediation: `reports/student-3/security/npm-audit-final.json` (22 findings) and `npm-audit-server-production-final.json` (0 findings)
+- Current full audit: `reports/student-3/security/npm-audit-enforcement-2026-11-29.json` (23 findings); gate self-test and current expected-failing gate output are in `reports/student-3/evidence/tests/`.
+- The CI Security Audit job now enforces high/critical findings and retains complete JSON and stderr as an uploaded artifact. The current job cannot pass while the high finding remains unless a compatible fix or approved narrow exception is provided. Exception proposal: `docs/student-3/security-audit-exception-proposal.md` (approval pending; no exception implemented).
 - Detailed advisory triage: `docs/sqe/student-3/dependency-audit.md`

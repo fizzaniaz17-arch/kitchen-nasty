@@ -138,7 +138,7 @@ export function createApp() {
     const status = clientError ? reportedStatus! : 500;
     res.status(status).json({
       success: false,
-      error: clientError ? 'Invalid request' : process.env.NODE_ENV === 'production' ? 'Internal Server Error' : err.message,
+      error: clientError ? 'Invalid request' : 'Internal Server Error',
     });
   });
 

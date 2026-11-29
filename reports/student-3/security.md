@@ -18,17 +18,52 @@ moderate findings. The server production workspace audit contains no findings.
 The audit includes all workspaces, including the Expo mobile dependency tree;
 the server production workspace result is separate.
 
-The remaining high finding is associated with `image-size` 1.2.1 in the Expo
-52 / Metro 0.81.5 dependency chain. The advisory concerns denial of service
-while Metro parses crafted images during development/build; it is not a
-production server-runtime path. The audited dependency metadata identifies
-`image-size` 2.0.3 as fixed, but Metro 0.81.5 expects the 1.x CommonJS API.
-The automated `npm audit fix --dry-run` attempt failed inside npm 10.9.8's
-Arborist (`Cannot read properties of null (reading 'edgesOut')`), so no
-dependency changes were attempted. The Expo 58 and i18next 27 fixes proposed
-by the audit are semver-major updates; they were not applied.
+The remaining high package finding is `image-size@1.2.1` in the Expo 52 / Metro
+0.81.5 chain; npm audit associates two high parser-loop advisories with it:
+GHSA-w3rx-r6r6-pgpr (ICNS) and GHSA-5p2g-fcmc-qvqq (JXL/HEIF). A direct override
+to image-size 2.x is not compatible with Metro 0.81.5's callable CommonJS
+import. Metro 0.82.5 still depends on image-size; Metro 0.83.8 replaces it
+with vendored parsers, but upgrading the coupled Metro family outside the
+Expo 52 / React Native 0.76 toolchain's expected range needs a full mobile
+compatibility migration. No untested override was applied. See the
+`../../docs/student-3/security-audit-exception-proposal.md` proposal; it is
+pending approval and is not implemented.
 
 Detailed advisory analysis and remediation decisions are documented in `../../docs/sqe/student-3/dependency-audit.md`.
+
+### Fail-closed CI enforcement (2026-11-29)
+
+The previous `npm audit --audit-level=high || true` step discarded every audit
+failure and could report a passing Security Audit check despite high findings.
+The workflow now retains the full `npm audit --json` report and stderr as a CI
+artifact, validates the audit schema, and fails the existing **Security Audit**
+job context whenever any high or critical finding exists. A self-test proves
+high and critical reports fail, moderate-only reports pass, and malformed or
+incomplete reports fail closed. The current full audit has 1 high and 22
+moderate findings, so the corrected job is expected to fail until that high
+finding is fixed or a narrowly scoped exception is approved. No exception has
+been applied. See the pending proposal at
+`../../docs/student-3/security-audit-exception-proposal.md`.
+
+Raw local audit output: `security/npm-audit-enforcement-2026-11-29.json`;
+gate test and expected-failing current result:
+`evidence/tests/security-audit-gate-tests.txt` and
+`evidence/tests/security-audit-current-gate.txt`.
+
+### Recovery error disclosure (2026-11-29)
+
+The earlier outage log showed a 500 response containing Prisma invocation and
+local filesystem details because the shared Express error handler returned
+`err.message` in development/test. The handler now returns a generic 500 in all
+environments while retaining the full error in the existing structured server
+logger. A focused regression test checks both the generic response and that
+the logger receives the original error. The post-fix disposable-PostgreSQL
+recovery run verifies controlled 500, no sensitive details, API liveness,
+successful retry, and exactly one persisted reservation after an idempotent
+repeat. Tests passed 5/5; raw output is
+`evidence/tests/security-error-disclosure-regression.txt` and
+`recovery-evidence/automated-recovery-1795956281061-14320.jsonl`. The older
+raw log remains historical and contains the pre-fix response.
 
 ## Security headers
 
@@ -42,12 +77,12 @@ The admin, storefront, and documentation Nginx configurations define:
 Automated browser response-header checks passed for the admin and storefront
 applications. The targeted single-worker Playwright security/navigation rerun
 passed 9/9 response-header, navigation, and social-auth callback tests. A
-subsequent full single-worker Playwright run against the isolated test database
-completed 142 tests: 138 passed and four Member 1 reservation cases failed.
-The response-header and social-auth cases passed in that local run; the four
-failures were confined to the existing Member 1 reservation tests. The latest
-GitHub Actions E2E run passed all 142 tests (run 45794682485). The local/CI
-discrepancy is documented in `evidence/tests/playwright-full-isolated-db-final.txt`.
+historical full local Playwright run completed 138/142; four existing Member 1
+reservation cases failed. Historical GitHub run 45794682485 passed 142/142.
+Later general hosted E2E runs passed 166/166 on PR #44 (2026-11-28) and
+165/165 on PR #45 (2026-11-29). The separately scoped Student 3 suite passed
+23/23 locally. These results cover different commits and scopes. The old local
+result remains in `evidence/tests/playwright-full-isolated-db-final.txt`.
 
 A production Nginx deployment was not tested. The CSP is intentionally limited to anti-framing because a complete resource allowlist was not established.
 
@@ -75,10 +110,9 @@ targeted Playwright tests passed on 2026-11-26.
 - Server production audit: 0 findings.
 - Security/navigation browser regressions: 9 passed in the targeted rerun.
 - Shared/server `npm test`: 421 passed (17 shared, 60 server unit, 344 server
-  integration); storefront Vitest coverage suite: 18 passed. The local
-  database-backed browser run completed with 138 passed and the four
-  out-of-scope reservation failures noted above; the latest GitHub Actions
-  E2E run passed 142/142.
+  integration); storefront Vitest coverage suite: 18 passed. Historical local
+  full E2E: 138/142; hosted PR #44: 166/166; later hosted PR #45: 165/165;
+  focused Student 3 local suite: 23/23.
 - Independent review found no confirmed exploitable vulnerability in the
   reviewed Student 3 code changes. The remaining high `image-size` advisory is
   a conditional Metro development/build-time denial-of-service risk; the CSP
@@ -123,10 +157,10 @@ request. Passive scanning completed with queue 0; no active scan was started.
 
 | Result | Count | Interpretation |
 |---|---:|---|
-| Raw passive alerts | 57 | Repeated per-request observations from development assets and workflow traffic. |
+| Raw passive alerts | 62 | Repeated per-request observations from development assets and workflow traffic. |
 | Distinct alert groups | 9 | Four medium CSP groups and five informational groups; no high alerts. |
 | Customer workflow requests observed | 8 | Includes POST `/api/reservations` with 400 and 201 outcomes, availability, and own-reservation reads. |
-| Staff workflow requests observed | 4 | Includes list/detail reads and PATCH `/api/reservations/{id}`. |
+| Staff workflow requests observed | 5 | Includes list/detail reads and PATCH `/api/reservations/{id}`. |
 
 The sanitized findings and observed methods/paths are retained in
 `evidence/security/zap-workflows-raw.json`; Playwright output is
@@ -150,9 +184,10 @@ fixture and local browser, using seeded test accounts:
 | Customer DELETE reservation | 403 | 403 | Staff read-back confirmed the row still exists. |
 | Customer GET own reservations | 200 | 200 | Customer-scoped read only. |
 
-Test source: `e2e/student-3/security-rbac.spec.ts`; output:
-`evidence/tests/member3-rbac-2026-11-29.txt`. The access matrix also links
-server middleware and route enforcement.
+Test source: `e2e/student-3/security-rbac.spec.ts`; original output:
+`evidence/tests/member3-rbac-2026-11-29.txt`; rerun on this security branch:
+`evidence/tests/member3-security-rbac-2026-11-29.txt` (5/5). The access matrix
+also links server middleware and route enforcement.
 
 ## Limitations
 

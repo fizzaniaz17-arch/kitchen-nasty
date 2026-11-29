@@ -1,0 +1,12 @@
+
+> @kitchenasty/server@0.3.2 test
+> vitest run
+
+
+ RUN  v4.1.12 D:/SQE/SQE Project/kitchen-nasty-security/packages/server
+
+
+ Test Files  33 passed (33)
+      Tests  546 passed (546)
+   Start at  17:54:08
+   Duration  56.48s (transform 6.31s, setup 0ms, import 118.54s, tests 16.36s, environment 11ms)
