@@ -1,0 +1,64 @@
+﻿=== 1. Deployment Gate Unit Tests ===
+[PASS] Member 1 / Required (check_run:success)
+[PASS] Member 2 / Reservation API (PostgreSQL) (check_run:success)
+[PASS] Lint (check_run:success)
+[PASS] Unit Tests (check_run:success)
+[PASS] Integration Tests (check_run:success)
+[PASS] E2E Tests (check_run:success)
+[PASS] Security Audit (check_run:success)
+[PASS] Build (check_run:success)
+[PASS] SonarCloud Code Analysis (commit_status:success)
+Deployment gate passed for main commit 2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3: all 9 required checks verified.
+[PASS] Member 1 / Required (check_run:success)
+[PASS] Member 2 / Reservation API (PostgreSQL) (check_run:success)
+[PASS] Lint (check_run:success)
+[PASS] Unit Tests (check_run:success)
+[PASS] Integration Tests (check_run:success)
+[PASS] E2E Tests (check_run:success)
+[PASS] Security Audit (check_run:success)
+Deployment blocked: Non-passing required check on commit 2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3: SonarCloud Code Analysis (conclusion=failure)
+[PASS] Build (check_run:success)
+[BLOCKED] SonarCloud Code Analysis (conclusion=failure)
+Deployment gate failed: unable to read check metadata (Expected property name or '}' in JSON at position 1 (line 1 column 2))
+✔ allows deployment only when commit is on main and all 9 required checks succeed on exact SHA (1.57ms)
+✔ blocks deployment when commit is outside protected main history (0.4093ms)
+✔ blocks deployment when a required check is failed or cancelled (0.2722ms)
+✔ blocks deployment when a required check is missing or only ran on a different PR head SHA (0.2943ms)
+✔ blocks deployment when a required check is still in progress (0.2785ms)
+✔ allows deployment when Member 2 check is verified in-workflow on exact tagged SHA and remaining 8 checks pass on SHA (1.3818ms)
+✔ runCli reads check-runs.json and statuses.json from cwd and enforces fail-closed exit codes (11.1333ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.0132
+
+=== 2. Dry-Run Against origin/main (2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3) ===
+--- Strict mode (without in-workflow Member 2 verification: expected BLOCKED, exit 1) ---
+[PASS] Member 1 / Required (check_run:success)
+[BLOCKED] Member 2 / Reservation API (PostgreSQL) (missing-on-target-sha)
+[PASS] Lint (check_run:success)
+[PASS] Unit Tests (check_run:success)
+[PASS] Integration Tests (check_run:success)
+[PASS] E2E Tests (check_run:success)
+[PASS] Security Audit (check_run:success)
+[PASS] Build (check_run:success)
+[PASS] SonarCloud Code Analysis (check_run:success)
+Deployment blocked: Missing required check on commit 2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3: Member 2 / Reservation API (PostgreSQL)
+Exit code: 1
+
+--- With in-workflow Member 2 tagged-commit verification (expected PASS, exit 0) ---
+[PASS] Member 1 / Required (check_run:success)
+[PASS] Member 2 / Reservation API (PostgreSQL) (verified-in-workflow-on-exact-sha)
+[PASS] Lint (check_run:success)
+[PASS] Unit Tests (check_run:success)
+[PASS] Integration Tests (check_run:success)
+[PASS] E2E Tests (check_run:success)
+[PASS] Security Audit (check_run:success)
+[PASS] Build (check_run:success)
+[PASS] SonarCloud Code Analysis (check_run:success)
+Deployment gate passed for main commit 2e2ddbb10ff1ab39ac76d48caa2f25496f2d05e3: all 9 required checks verified.
+Exit code: 0

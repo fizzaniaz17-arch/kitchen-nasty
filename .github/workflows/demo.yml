@@ -4,13 +4,117 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate deployment gates without pushing images or deploying'
+        required: true
+        type: boolean
+        default: true
 
 env:
   REGISTRY: ghcr.io
   IMAGE_PREFIX: ghcr.io/mighty840/kitchenasty
 
 jobs:
+  verify-deployment-gate-tests:
+    name: Deployment Gate / Self-Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run fail-closed deployment gate unit tests
+        run: node --test tests/deployment-gate.test.js
+
+  verify-main-history:
+    name: Deployment Gate / Main History Ancestry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify tagged commit is in protected main history
+        shell: bash
+        run: |
+          git fetch origin main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "Deployment blocked: commit ${GITHUB_SHA} is not an ancestor of origin/main."
+            exit 1
+          fi
+          echo "Verified ${GITHUB_SHA} is in protected origin/main history."
+
+  verify-member2-tagged-commit:
+    name: Deployment Gate / Member 2 PostgreSQL Verification on Tagged Commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Start isolated PostgreSQL
+        env:
+          MEMBER2_DB_PASSWORD: ${{ secrets.MEMBER2_CI_POSTGRES_PASSWORD }}
+        run: docker compose -p member2-deploy-gate -f tests/team/member-2/compose.test.yml up -d --wait postgres
+      - name: Generate Prisma client from installed packages
+        env:
+          PRISMA_GENERATE_SKIP_AUTOINSTALL: '1'
+        run: node node_modules/prisma/build/index.js generate --schema prisma/schema.prisma
+      - run: node node_modules/prisma/build/index.js migrate deploy --schema prisma/schema.prisma
+        env:
+          DATABASE_URL: ${{ format('postgresql://member2:{0}@127.0.0.1:55432/kitchenasty_member2_test', secrets.MEMBER2_CI_POSTGRES_PASSWORD) }}
+      - name: Verify generated cases and exercise reservation workflows on tagged commit
+        working-directory: packages/server
+        shell: bash
+        env:
+          DATABASE_URL: ${{ format('postgresql://member2:{0}@127.0.0.1:55432/kitchenasty_member2_test', secrets.MEMBER2_CI_POSTGRES_PASSWORD) }}
+        run: |
+          set -o pipefail
+          cd ../..
+          mkdir -p member2-deploy-results
+          node tests/team/member-2/generate-ep-bva.mjs
+          git diff --exit-code -- tests/team/member-2/generated/ep-bva-cases.json
+          node --test tests/team/member-2/generator.test.mjs
+          cd packages/server
+          MEMBER2_JWT_SECRET="$(openssl rand -hex 32)"
+          echo "::add-mask::$MEMBER2_JWT_SECRET"
+          export MEMBER2_JWT_SECRET
+          node ../../node_modules/vitest/vitest.mjs run --config vitest.member2.config.ts --reporter=json --outputFile.json=../../member2-deploy-results/vitest.json
+          cd ../..
+          node tests/team/member-2/audit-generated-coverage.mjs member2-deploy-results/vitest.json member2-deploy-results/generated-coverage.json
+
+  verify-required-checks:
+    name: Deployment Gate / Exact-SHA Required Checks
+    needs: [verify-deployment-gate-tests, verify-main-history, verify-member2-tagged-commit]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enforce all 9 required checks on exact tagged commit SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          gh api "repos/${{ github.repository }}/commits/${TARGET_SHA}/check-runs?per_page=100" --jq '.check_runs' > check-runs.json
+          gh api "repos/${{ github.repository }}/commits/${TARGET_SHA}/status?per_page=100" --jq '.statuses' > statuses.json
+          node scripts/deployment-gate.cjs \
+            --sha "${TARGET_SHA}" \
+            --main-ancestor true \
+            --workflow-verified "Member 2 / Reservation API (PostgreSQL)"
+
   build-and-push:
+    needs: [verify-deployment-gate-tests, verify-main-history, verify-member2-tagged-commit, verify-required-checks]
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -58,7 +162,8 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.package }}
 
   deploy:
-    needs: build-and-push
+    needs: [build-and-push, verify-main-history, verify-member2-tagged-commit, verify-required-checks]
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
