@@ -1,47 +1,25 @@
-﻿# Student 3 Performance Evaluation
+# Student 3 Performance Evaluation
 
-## Objective
+## Current verified runs (2026-11-29)
 
-Evaluate application response behavior under a controlled load and compare single-user execution with concurrent-user execution.
+Four 60-second k6 runs exercised the read-only reservation availability endpoint on the same local application build and seeded PostgreSQL database. Each run used the same seeded location and future date. One virtual user was used for two runs and five virtual users for two runs. Requests were paced at 5 seconds for 1 VU and 10 seconds for 5 VUs to keep the workload below the shared API rate limit.
 
-## Executed test setup
-
-The script targets only the local `/api/health` endpoint. This endpoint is
-excluded from the Express rate limiter, so the measurements do not mix
-application latency with an expected `429` response. The API was listening on
-the local Wi-Fi interface and PostgreSQL was isolated on port 55433.
-
-Script: `evidence/performance/k6-api.js`
-
-| Scenario | Duration | Virtual users | Runs |
-|---|---:|---:|---:|
-| Single | 15 s | 1 | 2 |
-| Concurrent | 20 s | 5 | 2 |
-
-## Measured results
-
-| Run | Avg ms | Median ms | p90 ms | p95 ms | Max ms | RPS | Failed % | Total requests |
+| Run | VUs | Duration | Requests | Avg ms | Median ms | p95 ms | Requests/s | Failed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Single 1 | 5.89 | 5.85 | 8.24 | 8.50 | 8.76 | 0.9921 | 0 | 15 |
-| Single 2 | 5.97 | 4.75 | 12.22 | 13.26 | 13.45 | 0.9930 | 0 | 15 |
-| Concurrent 1 | 8.31 | 4.91 | 20.23 | 22.37 | 52.28 | 4.9351 | 0 | 100 |
-| Concurrent 2 | 6.84 | 5.55 | 13.32 | 17.48 | 20.60 | 4.9483 | 0 | 100 |
+| Single 1 | 1 | 60 s | 13 | 37.86 | 22.11 | 139.68 | 0.215 | 0% |
+| Single 2 | 1 | 60 s | 13 | 34.94 | 15.27 | 132.42 | 0.215 | 0% |
+| Concurrent 1 | 5 | 60 s | 31 | 58.78 | 21.63 | 266.21 | 0.512 | 0% |
+| Concurrent 2 | 5 | 60 s | 31 | 32.38 | 17.42 | 75.38 | 0.512 | 0% |
 
-The console summaries and raw metric JSON are retained under
-`evidence/performance/`. The per-run `*-summary.json` files contain the
-machine-readable k6 metrics; the matching `*-console.txt` files preserve the
-terminal summaries.
+Acceptance thresholds in `performance/student-3/reservation-load-test.js` are p95 below 800 ms and unexpected HTTP failure rate below 1%. All four runs met both thresholds. The small, deliberately paced sample is a local development baseline, not a capacity or production-readiness test. The 5-VU p95 varies between runs; no claim of statistical significance is made.
 
-## Rate-limiter observation
+Raw k6 summaries and terminal output are `evidence/performance/member3-*-summary.json` and matching `*-console.txt`. The original performance artifacts are retained with their original dates; those historical reports used different endpoints/workloads and are not substituted for these current results.
 
-An earlier exploratory run that also called `/api/locations` reached the
-API-wide limiter and received `429` responses: 25/190 requests failed in
-Concurrent 1 and 100/200 in Concurrent 2. Those results are not presented as
-application latency measurements. `/api/health` final reruns passed with 0%
-failed requests.
+Reproduce from the repository root with Docker and a seeded local API at port 3000:
 
-## Conclusion
-
-No assignment-specific performance threshold was provided. The report records
-measured local response behavior without claiming a target pass or production
-readiness.
+```powershell
+$env:BASE_URL='http://host.docker.internal:3000'
+$env:VUS='1' # repeat with 5
+$env:DURATION='60s'
+docker run --rm --add-host=host.docker.internal:host-gateway -v "${PWD}:/workspace" -w /workspace grafana/k6 run -e BASE_URL=$env:BASE_URL -e VUS=$env:VUS -e DURATION=$env:DURATION performance/student-3/reservation-load-test.js
+```

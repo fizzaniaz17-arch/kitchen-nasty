@@ -1,0 +1,33 @@
+{"at":"2026-11-29T09:48:42.063Z","event":"environment","node":"v22.23.0","platform":"win32","database":"disposable PostgreSQL container","databasePort":55442,"apiPort":3319,"image":"postgres:16-alpine","persistentData":false}
+SERVER
+> @kitchenasty/server@0.3.2 dev
+> tsx watch src/index.ts
+
+{"at":"2026-11-29T09:48:57.035Z","event":"baseline","customerId":"cmx1npzjc0000d41o7xrv15qq","locationId":"cmx1npzjs0001d41ofr2fnmrw","matchingReservations":0}
+SERVER prisma:error Error in PostgreSQL connection: Error { kind: Db, cause: Some(DbError { severity: "FATAL", parsed_severity: Some(Fatal), code: SqlState(E57P01), message: "terminating connection due to administrator command", detail: None, hint: None, position: None, where_: None, schema: None, table: None, column: None, datatype: None, constraint: None, file: Some("postgres.c"), line: Some(3286), routine: Some("ProcessInterrupts") }) }
+prisma:error Error in PostgreSQL connection: Error { kind: Db, cause: Some(DbError { severity: "FATAL", parsed_severity: Some(Fatal), code: SqlState(E57P01), message: "terminating connection due to administrator command", detail: None, hint: None, position: None, where_: None, schema: None, table: None, column: None, datatype: None, constraint: None, file: Some("postgres.c"), line: Some(3286), routine: Some("ProcessInterrupts") }) }
+SERVER prisma:error
+Invalid `prisma.customer.findFirst()` invocation in
+D:\SQE\SQE Project\kitchen-nasty-member3\packages\server\src\middleware\auth.ts:63:28
+
+  60 const user = verifyToken(token);
+  61 if (user.type === 'customer') {
+  62   if (!user.id) { res.status(401).json({ success: false, error: 'Invalid or expired token' }); return; }
+→ 63   void prisma.customer.findFirst(
+Server has closed the connection.
+{"at":"2026-11-29T09:48:58.389Z","event":"dependency_failure_request","status":500,"body":{"success":false,"error":"\nInvalid `prisma.customer.findFirst()` invocation in\nD:\\SQE\\SQE Project\\kitchen-nasty-member3\\packages\\server\\src\\middleware\\auth.ts:63:28\n\n  60 const user = verifyToken(token);\n  61 if (user.type === 'customer') {\n  62   if (!user.id) { res.status(401).json({ success: false, error: 'Invalid or expired token' }); return; }\n→ 63   void prisma.customer.findFirst(\nServer has closed the connection."}}
+{"at":"2026-11-29T09:48:58.992Z","event":"outage_state","databaseUnavailable":true,"reservationCountReadable":false,"apiProcessAlive":true}
+SERVER prisma:error
+Invalid `prisma.location.findMany()` invocation in
+D:\SQE\SQE Project\kitchen-nasty-member3\packages\server\src\controllers\location.controller.ts:63:23
+
+  60 const skip = (page - 1) * limit;
+  61
+  62 const [locations, total] = await Promise.all([
+→ 63   prisma.location.findMany(
+Server has closed the connection.
+{"at":"2026-11-29T09:49:00.684Z","event":"restored_before_retry","matchingReservations":0}
+{"at":"2026-11-29T09:49:00.917Z","event":"retry_succeeded","status":201,"reservationId":"cmx1nq2fn0004frixcdg8viha","matchingReservations":1}
+{"at":"2026-11-29T09:49:01.059Z","event":"duplicate_retry_verified","status":201,"returnedSameId":true,"matchingReservations":1}
+{"at":"2026-11-29T09:49:01.060Z","event":"result","passed":true,"assertions":["controlled failure","no partial row","database restored","same operation retried","one persisted row","duplicate request returns same row"]}
+{"at":"2026-11-29T09:49:01.984Z","event":"cleanup","containerRemoved":true,"generatedCredentialsOmitted":true,"logFile":"reports\\student-3\\recovery-evidence\\automated-recovery-1795945722035-19432.jsonl"}

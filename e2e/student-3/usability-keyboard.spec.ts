@@ -72,7 +72,7 @@ test.describe('Student 3 Keyboard Accessibility — Reservation Form', () => {
     await page.waitForLoadState('networkidle');
 
     // Record the focused elements as we Tab through
-    const focusedElements: string[] = [];
+    const focusOrder: string[] = [];
 
     // Start Tab navigation from the top of the page
     // We need to Tab until we reach the reservation form controls
@@ -93,13 +93,10 @@ test.describe('Student 3 Keyboard Accessibility — Reservation Form', () => {
           text: el.textContent?.trim().slice(0, 50) || '',
         };
       });
-      if (focused) {
-        focusedElements.push(`${focused.tag}#${focused.id}[${focused.type || focused.role}]`);
-      }
-
       // Check if we've reached the location select
       if (focused?.id === 'reservation-location') {
         found = true;
+        focusOrder.push(focused.id);
         break;
       }
     }
@@ -115,6 +112,7 @@ test.describe('Student 3 Keyboard Accessibility — Reservation Form', () => {
     // Tab to date input
     await page.keyboard.press('Tab');
     await expect(page.locator(':focus')).toHaveId('reservation-date');
+    focusOrder.push('reservation-date');
 
     // Fill date using keyboard
     await page.fill('#reservation-date', futureDate());
@@ -126,6 +124,7 @@ test.describe('Student 3 Keyboard Accessibility — Reservation Form', () => {
       const focusedId = await page.evaluate(() => document.activeElement?.id || '');
       if (focusedId === 'reservation-party-size') {
         reachedPartySize = true;
+        focusOrder.push(focusedId);
         break;
       }
     }
@@ -151,6 +150,7 @@ test.describe('Student 3 Keyboard Accessibility — Reservation Form', () => {
 
       if (focusedTag.text === '11:00' || focusedTag.text === '11:30') {
         reachedTimeSlot = true;
+        focusOrder.push(`time:${focusedTag.text}`);
         // Press Enter/Space to select the time slot
         await page.keyboard.press('Enter');
         break;
@@ -163,40 +163,42 @@ test.describe('Student 3 Keyboard Accessibility — Reservation Form', () => {
         continue;
       }
     }
+    expect(reachedTimeSlot).toBeTruthy();
 
-    // Try to find the Book Table button via Tab
+    // Continue by keyboard through the optional comment and submit control.
     let reachedSubmit = false;
+    let reachedComment = false;
     for (let i = 0; i < 15; i++) {
       await page.keyboard.press('Tab');
-      const focusedText = await page.evaluate(() => document.activeElement?.textContent?.trim());
+      const focused = await page.evaluate(() => ({
+        id: (document.activeElement as HTMLElement | null)?.id || '',
+        text: document.activeElement?.textContent?.trim() || '',
+      }));
+      if (focused.id === 'reservation-comment') {
+        reachedComment = true;
+        focusOrder.push(focused.id);
+        await page.keyboard.type('Keyboard accessibility test');
+      }
+      const focusedText = focused.text;
       if (focusedText === 'Book Table') {
         reachedSubmit = true;
+        focusOrder.push('submit');
         break;
       }
     }
 
-    // The submit button should be keyboard-accessible
-    if (reachedSubmit) {
-      // Submit the form using keyboard (Enter on focused button)
-      await page.keyboard.press('Enter');
-
-      // Verify the success message appears
-      await expect(page.getByText('Reservation created!', { exact: true })).toBeVisible({ timeout: 10000 });
-    } else {
-      // If we couldn't reach submit via Tab, try clicking it as a fallback
-      // and document the keyboard navigation gap
-      const bookButton = page.getByRole('button', { name: 'Book Table', exact: true });
-      if (await bookButton.isVisible()) {
-        // Document that submit button Tab order needs investigation
-        // but verify the form itself works with keyboard input
-        await bookButton.focus();
-        await page.keyboard.press('Enter');
-        await expect(page.getByText('Reservation created!', { exact: true })).toBeVisible({ timeout: 10000 });
-      }
-    }
-
-    // Verify focus order included form controls in a logical sequence
-    // At minimum, location, date, and party-size controls should be reachable
-    expect(focusedElements.some(e => e.includes('reservation-location'))).toBeTruthy();
+    expect(reachedComment).toBeTruthy();
+    expect(reachedSubmit).toBeTruthy();
+    expect(focusOrder).toEqual([
+      'reservation-location',
+      'reservation-date',
+      'reservation-party-size',
+      expect.stringMatching(/^time:(11:00|11:30)$/),
+      'reservation-comment',
+      'submit',
+    ]);
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Reservation created!', { exact: true })).toBeVisible({ timeout: 10000 });
+    await page.screenshot({ path: 'reports/student-3/screenshots/customer-keyboard-reservation-confirmed.png', fullPage: true });
   });
 });

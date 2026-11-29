@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-11-27T13:17:52.207Z",
-  "url": "http://localhost:5173/reservations/cmwp1spfc0053yoqydkir5wbi",
+  "timestamp": "2026-11-29T10:35:02.027Z",
+  "url": "http://localhost:5173/reservations/cmx1nvqnl0053ms6hpez8ykoy",
   "toolOptions": {
     "reporter": "v1"
   },
@@ -1149,7 +1149,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -1229,7 +1229,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -1541,7 +1541,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -1577,7 +1577,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -1847,7 +1847,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -1883,7 +1883,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -2105,7 +2105,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -2169,7 +2169,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -2433,7 +2433,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -2469,7 +2469,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -2930,7 +2930,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\"><span class=\"mr-3\">□</span>Dashboard</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\" data-discover=\"true\"><span class=\"mr-3\">□</span>Dashboard</a>",
           "target": [
             "a[href=\"/\"]"
           ]
@@ -2955,7 +2955,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\"><span class=\"mr-3\">📋</span>Orders</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\" data-discover=\"true\"><span class=\"mr-3\">📋</span>Orders</a>",
           "target": [
             "a[href$=\"orders\"]"
           ]
@@ -2980,7 +2980,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors bg-gray-800 text-primary-400 border-r-2 border-primary-400\" href=\"/reservations\"><span class=\"mr-3\">🗓</span>Reservations</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors bg-gray-800 text-primary-400 border-r-2 border-primary-400\" href=\"/reservations\" data-discover=\"true\"><span class=\"mr-3\">🗓</span>Reservations</a>",
           "target": [
             ".bg-gray-800"
           ]
@@ -3005,7 +3005,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\">All Reservations</a>",
+          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\" data-discover=\"true\">All Reservations</a>",
           "target": [
             ".block.pl-14.pr-6:nth-child(1)"
           ]
@@ -3030,7 +3030,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\">Trends</a>",
+          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\" data-discover=\"true\">Trends</a>",
           "target": [
             "a[href$=\"trends\"]"
           ]
@@ -3055,7 +3055,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\"><span class=\"mr-3\">⭐</span>Reviews</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\" data-discover=\"true\"><span class=\"mr-3\">⭐</span>Reviews</a>",
           "target": [
             "a[href$=\"reviews\"]"
           ]
@@ -3080,7 +3080,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\"><span class=\"mr-3\">🍳</span>Kitchen</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\" data-discover=\"true\"><span class=\"mr-3\">🍳</span>Kitchen</a>",
           "target": [
             "a[href$=\"kitchen\"]"
           ]
@@ -3105,7 +3105,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\"><span class=\"mr-3\">◎</span>Locations</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\" data-discover=\"true\"><span class=\"mr-3\">◎</span>Locations</a>",
           "target": [
             "a[href$=\"locations\"]"
           ]
@@ -3130,7 +3130,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\"><span class=\"mr-3\">☰</span>Menu</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\" data-discover=\"true\"><span class=\"mr-3\">☰</span>Menu</a>",
           "target": [
             "a[href$=\"items\"]"
           ]
@@ -3155,7 +3155,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\"><span class=\"mr-3\">🏷</span>Coupons</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\" data-discover=\"true\"><span class=\"mr-3\">🏷</span>Coupons</a>",
           "target": [
             "a[href$=\"coupons\"]"
           ]
@@ -3180,7 +3180,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\"><span class=\"mr-3\">⚡</span>Automation</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\" data-discover=\"true\"><span class=\"mr-3\">⚡</span>Automation</a>",
           "target": [
             "a[href$=\"automation\"]"
           ]
@@ -3205,7 +3205,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\"><span class=\"mr-3\">🎁</span>Loyalty</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\" data-discover=\"true\"><span class=\"mr-3\">🎁</span>Loyalty</a>",
           "target": [
             "a[href$=\"loyalty\"]"
           ]
@@ -3230,7 +3230,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\"><span class=\"mr-3\">🎨</span>Design</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\" data-discover=\"true\"><span class=\"mr-3\">🎨</span>Design</a>",
           "target": [
             "a[href$=\"landing\"]"
           ]
@@ -3255,7 +3255,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\"><span class=\"mr-3\">⚖</span>Legal</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\" data-discover=\"true\"><span class=\"mr-3\">⚖</span>Legal</a>",
           "target": [
             "a[href$=\"pages\"]"
           ]
@@ -3280,7 +3280,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\"><span class=\"mr-3\">⚙</span>Settings</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\" data-discover=\"true\"><span class=\"mr-3\">⚙</span>Settings</a>",
           "target": [
             ".text-gray-300.hover\\:bg-gray-800[href$=\"settings\"]"
           ]
@@ -3305,7 +3305,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\"><span class=\"mr-3\">🛠</span>Developer</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\" data-discover=\"true\"><span class=\"mr-3\">🛠</span>Developer</a>",
           "target": [
             "a[href$=\"metrics\"]"
           ]
@@ -3330,7 +3330,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\"><span class=\"mr-3\">👥</span>Staff</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\" data-discover=\"true\"><span class=\"mr-3\">👥</span>Staff</a>",
           "target": [
             "a[href$=\"staff\"]"
           ]
@@ -3480,7 +3480,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-sm text-gray-500\">11/21/2026 at 19:00</p>",
+          "html": "<p class=\"text-sm text-gray-500\">11/30/2026 at 19:00</p>",
           "target": [
             ".mb-6 > div > p"
           ]
@@ -3805,7 +3805,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<dd class=\"font-medium text-gray-900\">11/21/2026</dd>",
+          "html": "<dd class=\"font-medium text-gray-900\">11/30/2026</dd>",
           "target": [
             ".rounded-xl.shadow-sm.bg-white:nth-child(2) > dl > div:nth-child(1) > dd"
           ]
@@ -4396,7 +4396,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<dd class=\"font-medium text-gray-900\">11/21/2026</dd>",
+          "html": "<dd class=\"font-medium text-gray-900\">11/30/2026</dd>",
           "target": [
             ".rounded-xl.shadow-sm.bg-white:nth-child(2) > dl > div:nth-child(1) > dd"
           ]
@@ -5393,7 +5393,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\"><span class=\"mr-3\">□</span>Dashboard</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\" data-discover=\"true\"><span class=\"mr-3\">□</span>Dashboard</a>",
           "target": [
             "a[href=\"/\"]"
           ]
@@ -5419,7 +5419,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\"><span class=\"mr-3\">📋</span>Orders</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\" data-discover=\"true\"><span class=\"mr-3\">📋</span>Orders</a>",
           "target": [
             "a[href$=\"orders\"]"
           ]
@@ -5445,7 +5445,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors bg-gray-800 text-primary-400 border-r-2 border-primary-400\" href=\"/reservations\"><span class=\"mr-3\">🗓</span>Reservations</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors bg-gray-800 text-primary-400 border-r-2 border-primary-400\" href=\"/reservations\" data-discover=\"true\"><span class=\"mr-3\">🗓</span>Reservations</a>",
           "target": [
             ".bg-gray-800"
           ]
@@ -5471,7 +5471,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\">All Reservations</a>",
+          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\" data-discover=\"true\">All Reservations</a>",
           "target": [
             ".block.pl-14.pr-6:nth-child(1)"
           ]
@@ -5497,7 +5497,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\">Trends</a>",
+          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\" data-discover=\"true\">Trends</a>",
           "target": [
             "a[href$=\"trends\"]"
           ]
@@ -5523,7 +5523,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\"><span class=\"mr-3\">⭐</span>Reviews</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\" data-discover=\"true\"><span class=\"mr-3\">⭐</span>Reviews</a>",
           "target": [
             "a[href$=\"reviews\"]"
           ]
@@ -5549,7 +5549,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\"><span class=\"mr-3\">🍳</span>Kitchen</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\" data-discover=\"true\"><span class=\"mr-3\">🍳</span>Kitchen</a>",
           "target": [
             "a[href$=\"kitchen\"]"
           ]
@@ -5575,7 +5575,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\"><span class=\"mr-3\">◎</span>Locations</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\" data-discover=\"true\"><span class=\"mr-3\">◎</span>Locations</a>",
           "target": [
             "a[href$=\"locations\"]"
           ]
@@ -5601,7 +5601,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\"><span class=\"mr-3\">☰</span>Menu</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\" data-discover=\"true\"><span class=\"mr-3\">☰</span>Menu</a>",
           "target": [
             "a[href$=\"items\"]"
           ]
@@ -5627,7 +5627,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\"><span class=\"mr-3\">🏷</span>Coupons</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\" data-discover=\"true\"><span class=\"mr-3\">🏷</span>Coupons</a>",
           "target": [
             "a[href$=\"coupons\"]"
           ]
@@ -5653,7 +5653,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\"><span class=\"mr-3\">⚡</span>Automation</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\" data-discover=\"true\"><span class=\"mr-3\">⚡</span>Automation</a>",
           "target": [
             "a[href$=\"automation\"]"
           ]
@@ -5679,7 +5679,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\"><span class=\"mr-3\">🎁</span>Loyalty</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\" data-discover=\"true\"><span class=\"mr-3\">🎁</span>Loyalty</a>",
           "target": [
             "a[href$=\"loyalty\"]"
           ]
@@ -5705,7 +5705,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\"><span class=\"mr-3\">🎨</span>Design</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\" data-discover=\"true\"><span class=\"mr-3\">🎨</span>Design</a>",
           "target": [
             "a[href$=\"landing\"]"
           ]
@@ -5731,7 +5731,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\"><span class=\"mr-3\">⚖</span>Legal</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\" data-discover=\"true\"><span class=\"mr-3\">⚖</span>Legal</a>",
           "target": [
             "a[href$=\"pages\"]"
           ]
@@ -5757,7 +5757,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\"><span class=\"mr-3\">⚙</span>Settings</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\" data-discover=\"true\"><span class=\"mr-3\">⚙</span>Settings</a>",
           "target": [
             ".text-gray-300.hover\\:bg-gray-800[href$=\"settings\"]"
           ]
@@ -5783,7 +5783,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\"><span class=\"mr-3\">🛠</span>Developer</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\" data-discover=\"true\"><span class=\"mr-3\">🛠</span>Developer</a>",
           "target": [
             "a[href$=\"metrics\"]"
           ]
@@ -5809,7 +5809,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\"><span class=\"mr-3\">👥</span>Staff</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\" data-discover=\"true\"><span class=\"mr-3\">👥</span>Staff</a>",
           "target": [
             "a[href$=\"staff\"]"
           ]
@@ -5842,7 +5842,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"relative p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Pending orders\" href=\"/orders?status=PENDING\">",
+          "html": "<a class=\"relative p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Pending orders\" href=\"/orders?status=PENDING\" data-discover=\"true\">",
           "target": [
             "a[title=\"Pending orders\"]"
           ]
@@ -5875,7 +5875,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -5901,7 +5901,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -6133,9 +6133,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp5o002iyoqymspyadhc\">Table 1 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqbl002ims6h6gdibzsk\">Table 1 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp5o002iyoqymspyadhc\"]"
+            "option[value=\"cmx1nvqbl002ims6h6gdibzsk\"]"
           ]
         },
         {
@@ -6151,9 +6151,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp8j0030yoqy69lmrp9p\">Table 10 (seats 6)</option>",
+          "html": "<option value=\"cmx1nvqf40030ms6h1c4bi77f\">Table 10 (seats 6)</option>",
           "target": [
-            "option[value=\"cmwp1sp8j0030yoqy69lmrp9p\"]"
+            "option[value=\"cmx1nvqf40030ms6h1c4bi77f\"]"
           ]
         },
         {
@@ -6169,9 +6169,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp64002kyoqyyiafhznz\">Table 2 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqc8002kms6hyu9ewvge\">Table 2 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp64002kyoqyyiafhznz\"]"
+            "option[value=\"cmx1nvqc8002kms6hyu9ewvge\"]"
           ]
         },
         {
@@ -6187,9 +6187,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp6g002myoqy1u4sijqg\">Table 3 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqcl002mms6h707rvlu2\">Table 3 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp6g002myoqy1u4sijqg\"]"
+            "option[value=\"cmx1nvqcl002mms6h707rvlu2\"]"
           ]
         },
         {
@@ -6205,9 +6205,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp6q002oyoqyv6nu4qff\">Table 4 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqcy002oms6hv85daoee\">Table 4 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp6q002oyoqyv6nu4qff\"]"
+            "option[value=\"cmx1nvqcy002oms6hv85daoee\"]"
           ]
         },
         {
@@ -6223,9 +6223,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp72002qyoqytpd7pg8x\">Table 5 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqdb002qms6hm1rk97js\">Table 5 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp72002qyoqytpd7pg8x\"]"
+            "option[value=\"cmx1nvqdb002qms6hm1rk97js\"]"
           ]
         },
         {
@@ -6241,9 +6241,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp7d002syoqylc6wqyw9\">Table 6 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqdo002sms6h2gns3z3q\">Table 6 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp7d002syoqylc6wqyw9\"]"
+            "option[value=\"cmx1nvqdo002sms6h2gns3z3q\"]"
           ]
         },
         {
@@ -6259,9 +6259,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp7o002uyoqyn1dfh9rv\">Table 7 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqe0002ums6hql1vhyqy\">Table 7 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp7o002uyoqyn1dfh9rv\"]"
+            "option[value=\"cmx1nvqe0002ums6hql1vhyqy\"]"
           ]
         },
         {
@@ -6277,9 +6277,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp81002wyoqy3lh27v0y\">Table 8 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqed002wms6hdoh5yhno\">Table 8 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp81002wyoqy3lh27v0y\"]"
+            "option[value=\"cmx1nvqed002wms6hdoh5yhno\"]"
           ]
         },
         {
@@ -6295,9 +6295,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp8a002yyoqyb1ue9vf8\">Table 9 (seats 6)</option>",
+          "html": "<option value=\"cmx1nvqeq002yms6hxso8w6zl\">Table 9 (seats 6)</option>",
           "target": [
-            "option[value=\"cmwp1sp8a002yyoqyb1ue9vf8\"]"
+            "option[value=\"cmx1nvqeq002yms6hxso8w6zl\"]"
           ]
         }
       ]
@@ -6514,7 +6514,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\"><span class=\"mr-3\">□</span>Dashboard</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\" data-discover=\"true\"><span class=\"mr-3\">□</span>Dashboard</a></div>",
           "target": [
             "nav > div:nth-child(1)"
           ]
@@ -6534,7 +6534,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\"><span class=\"mr-3\">□</span>Dashboard</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/\" data-discover=\"true\"><span class=\"mr-3\">□</span>Dashboard</a>",
           "target": [
             "a[href=\"/\"]"
           ]
@@ -6574,7 +6574,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\"><span class=\"mr-3\">📋</span>Orders</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\" data-discover=\"true\"><span class=\"mr-3\">📋</span>Orders</a></div>",
           "target": [
             "nav > div:nth-child(2)"
           ]
@@ -6594,7 +6594,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\"><span class=\"mr-3\">📋</span>Orders</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/orders\" data-discover=\"true\"><span class=\"mr-3\">📋</span>Orders</a>",
           "target": [
             "a[href$=\"orders\"]"
           ]
@@ -6654,7 +6654,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors bg-gray-800 text-primary-400 border-r-2 border-primary-400\" href=\"/reservations\"><span class=\"mr-3\">🗓</span>Reservations</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors bg-gray-800 text-primary-400 border-r-2 border-primary-400\" href=\"/reservations\" data-discover=\"true\"><span class=\"mr-3\">🗓</span>Reservations</a>",
           "target": [
             ".bg-gray-800"
           ]
@@ -6694,7 +6694,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"bg-gray-950\"><a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\">All Reservations</a><a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\">Trends</a></div>",
+          "html": "<div class=\"bg-gray-950\">",
           "target": [
             ".bg-gray-950"
           ]
@@ -6714,7 +6714,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\">All Reservations</a>",
+          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-primary-400\" href=\"/reservations\" data-discover=\"true\">All Reservations</a>",
           "target": [
             ".block.pl-14.pr-6:nth-child(1)"
           ]
@@ -6734,7 +6734,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\">Trends</a>",
+          "html": "<a class=\"block pl-14 pr-6 py-2 text-xs transition-colors text-gray-400 hover:text-white\" href=\"/reservations/trends\" data-discover=\"true\">Trends</a>",
           "target": [
             "a[href$=\"trends\"]"
           ]
@@ -6754,7 +6754,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\"><span class=\"mr-3\">⭐</span>Reviews</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\" data-discover=\"true\"><span class=\"mr-3\">⭐</span>Reviews</a></div>",
           "target": [
             "nav > div:nth-child(4)"
           ]
@@ -6774,7 +6774,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\"><span class=\"mr-3\">⭐</span>Reviews</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/reviews\" data-discover=\"true\"><span class=\"mr-3\">⭐</span>Reviews</a>",
           "target": [
             "a[href$=\"reviews\"]"
           ]
@@ -6814,7 +6814,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\"><span class=\"mr-3\">🍳</span>Kitchen</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\" data-discover=\"true\"><span class=\"mr-3\">🍳</span>Kitchen</a></div>",
           "target": [
             "div:nth-child(5)"
           ]
@@ -6834,7 +6834,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\"><span class=\"mr-3\">🍳</span>Kitchen</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/kitchen\" data-discover=\"true\"><span class=\"mr-3\">🍳</span>Kitchen</a>",
           "target": [
             "a[href$=\"kitchen\"]"
           ]
@@ -6874,7 +6874,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\"><span class=\"mr-3\">◎</span>Locations</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\" data-discover=\"true\"><span class=\"mr-3\">◎</span>Locations</a></div>",
           "target": [
             "div:nth-child(6)"
           ]
@@ -6894,7 +6894,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\"><span class=\"mr-3\">◎</span>Locations</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/locations\" data-discover=\"true\"><span class=\"mr-3\">◎</span>Locations</a>",
           "target": [
             "a[href$=\"locations\"]"
           ]
@@ -6934,7 +6934,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\"><span class=\"mr-3\">☰</span>Menu</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\" data-discover=\"true\"><span class=\"mr-3\">☰</span>Menu</a></div>",
           "target": [
             "div:nth-child(7)"
           ]
@@ -6954,7 +6954,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\"><span class=\"mr-3\">☰</span>Menu</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/menu/items\" data-discover=\"true\"><span class=\"mr-3\">☰</span>Menu</a>",
           "target": [
             "a[href$=\"items\"]"
           ]
@@ -6994,7 +6994,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\"><span class=\"mr-3\">🏷</span>Coupons</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\" data-discover=\"true\"><span class=\"mr-3\">🏷</span>Coupons</a></div>",
           "target": [
             "div:nth-child(8)"
           ]
@@ -7014,7 +7014,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\"><span class=\"mr-3\">🏷</span>Coupons</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/coupons\" data-discover=\"true\"><span class=\"mr-3\">🏷</span>Coupons</a>",
           "target": [
             "a[href$=\"coupons\"]"
           ]
@@ -7054,7 +7054,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\"><span class=\"mr-3\">⚡</span>Automation</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\" data-discover=\"true\"><span class=\"mr-3\">⚡</span>Automation</a></div>",
           "target": [
             "div:nth-child(9)"
           ]
@@ -7074,7 +7074,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\"><span class=\"mr-3\">⚡</span>Automation</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/automation\" data-discover=\"true\"><span class=\"mr-3\">⚡</span>Automation</a>",
           "target": [
             "a[href$=\"automation\"]"
           ]
@@ -7114,7 +7114,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\"><span class=\"mr-3\">🎁</span>Loyalty</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\" data-discover=\"true\"><span class=\"mr-3\">🎁</span>Loyalty</a></div>",
           "target": [
             "div:nth-child(10)"
           ]
@@ -7134,7 +7134,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\"><span class=\"mr-3\">🎁</span>Loyalty</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/loyalty\" data-discover=\"true\"><span class=\"mr-3\">🎁</span>Loyalty</a>",
           "target": [
             "a[href$=\"loyalty\"]"
           ]
@@ -7174,7 +7174,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\"><span class=\"mr-3\">🎨</span>Design</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\" data-discover=\"true\"><span class=\"mr-3\">🎨</span>Design</a></div>",
           "target": [
             "div:nth-child(11)"
           ]
@@ -7194,7 +7194,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\"><span class=\"mr-3\">🎨</span>Design</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/design/landing\" data-discover=\"true\"><span class=\"mr-3\">🎨</span>Design</a>",
           "target": [
             "a[href$=\"landing\"]"
           ]
@@ -7234,7 +7234,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\"><span class=\"mr-3\">⚖</span>Legal</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\" data-discover=\"true\"><span class=\"mr-3\">⚖</span>Legal</a></div>",
           "target": [
             "div:nth-child(12)"
           ]
@@ -7254,7 +7254,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\"><span class=\"mr-3\">⚖</span>Legal</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/legal/pages\" data-discover=\"true\"><span class=\"mr-3\">⚖</span>Legal</a>",
           "target": [
             "a[href$=\"pages\"]"
           ]
@@ -7294,7 +7294,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\"><span class=\"mr-3\">⚙</span>Settings</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\" data-discover=\"true\"><span class=\"mr-3\">⚙</span>Settings</a></div>",
           "target": [
             "div:nth-child(13)"
           ]
@@ -7314,7 +7314,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\"><span class=\"mr-3\">⚙</span>Settings</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/settings\" data-discover=\"true\"><span class=\"mr-3\">⚙</span>Settings</a>",
           "target": [
             ".text-gray-300.hover\\:bg-gray-800[href$=\"settings\"]"
           ]
@@ -7354,7 +7354,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\"><span class=\"mr-3\">🛠</span>Developer</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\" data-discover=\"true\"><span class=\"mr-3\">🛠</span>Developer</a></div>",
           "target": [
             "div:nth-child(14)"
           ]
@@ -7374,7 +7374,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\"><span class=\"mr-3\">🛠</span>Developer</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/developer/metrics\" data-discover=\"true\"><span class=\"mr-3\">🛠</span>Developer</a>",
           "target": [
             "a[href$=\"metrics\"]"
           ]
@@ -7414,7 +7414,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\"><span class=\"mr-3\">👥</span>Staff</a></div>",
+          "html": "<div><a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\" data-discover=\"true\"><span class=\"mr-3\">👥</span>Staff</a></div>",
           "target": [
             "div:nth-child(15)"
           ]
@@ -7434,7 +7434,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\"><span class=\"mr-3\">👥</span>Staff</a>",
+          "html": "<a class=\"flex items-center px-6 py-3 text-sm transition-colors text-gray-300 hover:bg-gray-800 hover:text-white\" href=\"/staff\" data-discover=\"true\"><span class=\"mr-3\">👥</span>Staff</a>",
           "target": [
             "a[href$=\"staff\"]"
           ]
@@ -7614,7 +7614,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"relative p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Pending orders\" href=\"/orders?status=PENDING\">",
+          "html": "<a class=\"relative p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Pending orders\" href=\"/orders?status=PENDING\" data-discover=\"true\">",
           "target": [
             "a[title=\"Pending orders\"]"
           ]
@@ -7694,7 +7694,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\">",
+          "html": "<a class=\"p-2 text-gray-400 hover:text-gray-600 transition-colors\" title=\"Settings\" aria-label=\"Settings\" href=\"/settings\" data-discover=\"true\">",
           "target": [
             "a[title=\"Settings\"]"
           ]
@@ -7994,7 +7994,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\"><svg class=\"w-5 h-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></a>",
+          "html": "<a class=\"text-gray-400 hover:text-gray-600\" aria-label=\"Back to reservations\" href=\"/reservations\" data-discover=\"true\">",
           "target": [
             "a[aria-label=\"Back to reservations\"]"
           ]
@@ -8054,7 +8054,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><h1 class=\"text-2xl font-bold text-gray-900\">Reservation Details</h1><p class=\"text-sm text-gray-500\">11/21/2026 at 19:00</p></div>",
+          "html": "<div><h1 class=\"text-2xl font-bold text-gray-900\">Reservation Details</h1><p class=\"text-sm text-gray-500\">11/30/2026 at 19:00</p></div>",
           "target": [
             ".mb-6 > div"
           ]
@@ -8094,7 +8094,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-sm text-gray-500\">11/21/2026 at 19:00</p>",
+          "html": "<p class=\"text-sm text-gray-500\">11/30/2026 at 19:00</p>",
           "target": [
             ".mb-6 > div > p"
           ]
@@ -8534,7 +8534,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div><dt class=\"text-gray-500\">Date</dt><dd class=\"font-medium text-gray-900\">11/21/2026</dd></div>",
+          "html": "<div><dt class=\"text-gray-500\">Date</dt><dd class=\"font-medium text-gray-900\">11/30/2026</dd></div>",
           "target": [
             ".rounded-xl.shadow-sm.bg-white:nth-child(2) > dl > div:nth-child(1)"
           ]
@@ -8574,7 +8574,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<dd class=\"font-medium text-gray-900\">11/21/2026</dd>",
+          "html": "<dd class=\"font-medium text-gray-900\">11/30/2026</dd>",
           "target": [
             ".rounded-xl.shadow-sm.bg-white:nth-child(2) > dl > div:nth-child(1) > dd"
           ]
@@ -9034,9 +9034,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp5o002iyoqymspyadhc\">Table 1 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqbl002ims6h6gdibzsk\">Table 1 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp5o002iyoqymspyadhc\"]"
+            "option[value=\"cmx1nvqbl002ims6h6gdibzsk\"]"
           ]
         },
         {
@@ -9054,9 +9054,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp8j0030yoqy69lmrp9p\">Table 10 (seats 6)</option>",
+          "html": "<option value=\"cmx1nvqf40030ms6h1c4bi77f\">Table 10 (seats 6)</option>",
           "target": [
-            "option[value=\"cmwp1sp8j0030yoqy69lmrp9p\"]"
+            "option[value=\"cmx1nvqf40030ms6h1c4bi77f\"]"
           ]
         },
         {
@@ -9074,9 +9074,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp64002kyoqyyiafhznz\">Table 2 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqc8002kms6hyu9ewvge\">Table 2 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp64002kyoqyyiafhznz\"]"
+            "option[value=\"cmx1nvqc8002kms6hyu9ewvge\"]"
           ]
         },
         {
@@ -9094,9 +9094,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp6g002myoqy1u4sijqg\">Table 3 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqcl002mms6h707rvlu2\">Table 3 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp6g002myoqy1u4sijqg\"]"
+            "option[value=\"cmx1nvqcl002mms6h707rvlu2\"]"
           ]
         },
         {
@@ -9114,9 +9114,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp6q002oyoqyv6nu4qff\">Table 4 (seats 2)</option>",
+          "html": "<option value=\"cmx1nvqcy002oms6hv85daoee\">Table 4 (seats 2)</option>",
           "target": [
-            "option[value=\"cmwp1sp6q002oyoqyv6nu4qff\"]"
+            "option[value=\"cmx1nvqcy002oms6hv85daoee\"]"
           ]
         },
         {
@@ -9134,9 +9134,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp72002qyoqytpd7pg8x\">Table 5 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqdb002qms6hm1rk97js\">Table 5 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp72002qyoqytpd7pg8x\"]"
+            "option[value=\"cmx1nvqdb002qms6hm1rk97js\"]"
           ]
         },
         {
@@ -9154,9 +9154,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp7d002syoqylc6wqyw9\">Table 6 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqdo002sms6h2gns3z3q\">Table 6 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp7d002syoqylc6wqyw9\"]"
+            "option[value=\"cmx1nvqdo002sms6h2gns3z3q\"]"
           ]
         },
         {
@@ -9174,9 +9174,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp7o002uyoqyn1dfh9rv\">Table 7 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqe0002ums6hql1vhyqy\">Table 7 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp7o002uyoqyn1dfh9rv\"]"
+            "option[value=\"cmx1nvqe0002ums6hql1vhyqy\"]"
           ]
         },
         {
@@ -9194,9 +9194,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp81002wyoqy3lh27v0y\">Table 8 (seats 4)</option>",
+          "html": "<option value=\"cmx1nvqed002wms6hdoh5yhno\">Table 8 (seats 4)</option>",
           "target": [
-            "option[value=\"cmwp1sp81002wyoqy3lh27v0y\"]"
+            "option[value=\"cmx1nvqed002wms6hdoh5yhno\"]"
           ]
         },
         {
@@ -9214,9 +9214,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"cmwp1sp8a002yyoqyb1ue9vf8\">Table 9 (seats 6)</option>",
+          "html": "<option value=\"cmx1nvqeq002yms6hxso8w6zl\">Table 9 (seats 6)</option>",
           "target": [
-            "option[value=\"cmwp1sp8a002yyoqyb1ue9vf8\"]"
+            "option[value=\"cmx1nvqeq002yms6hxso8w6zl\"]"
           ]
         }
       ]

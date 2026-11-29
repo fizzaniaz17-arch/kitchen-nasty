@@ -27,6 +27,11 @@ test.describe('UC-S3-01 Exception Flows', () => {
   test('E1 — Unauthenticated customer sees login prompt and cannot book', async ({ page }) => {
     // Ensure no token is set
     await page.addInitScript(() => localStorage.removeItem('token'));
+    let postCount = 0;
+    await page.route('**/api/reservations', async (route) => {
+      if (route.request().method() === 'POST') postCount += 1;
+      await route.fallback();
+    });
     await page.goto('/reservations');
 
     // The page should show a login/signup prompt area
@@ -45,6 +50,7 @@ test.describe('UC-S3-01 Exception Flows', () => {
         await expect(page.getByText('Reservation created!', { exact: true })).not.toBeVisible();
       }
     }
+    expect(postCount).toBe(0);
   });
 
   test('E2 — Validation error shown when required fields are incomplete', async ({ page }) => {
@@ -61,46 +67,43 @@ test.describe('UC-S3-01 Exception Flows', () => {
     await page.route('**/api/locations', (route) =>
       route.fulfill({ json: { success: true, data: [mockLocation] } }),
     );
-    // Mock availability to return slots so we can partially fill the form
-    await page.route('**/api/reservations/availability**', (route) =>
-      route.fulfill({
-        json: { success: true, data: { slots: [{ time: '12:00', available: true }] } },
-      }),
-    );
-
-    // Mock the reservation POST to return a 400 validation error
+    let postCount = 0;
     await page.route('**/api/reservations', (route) => {
       if (route.request().method() === 'POST') {
-        return route.fulfill({
-          status: 400,
-          json: { success: false, error: 'Validation failed: locationId is required' },
-        });
+        postCount += 1;
+        return route.fulfill({ status: 500, json: { success: false, error: 'Unexpected POST' } });
       }
       return route.fallback();
     });
 
     await page.goto('/reservations');
-    await page.getByLabel('Location').selectOption(mockLocation.id);
-    await page.getByLabel('Date').fill(futureDate());
-    await page.getByRole('button', { name: '12:00', exact: true }).click();
     await page.getByRole('button', { name: 'Book Table', exact: true }).click();
 
-    // The error should be displayed, not a success message
+    const validation = page.locator('form').locator('.text-red-600');
+    await expect(validation).toHaveText(/select a location and date to see available time slots/i);
     await expect(page.getByText('Reservation created!', { exact: true })).not.toBeVisible();
+    expect(postCount).toBe(0);
   });
 
   test('E3 — Location change re-queries availability and clears previous selection', async ({ page }) => {
     const secondLocation = { id: 'loc-2', name: 'Second Location', address: '2 Test Ave' };
     const availabilityRequests: string[] = [];
+    let postCount = 0;
 
     await page.route('**/api/locations', (route) =>
       route.fulfill({ json: { success: true, data: [mockLocation, secondLocation] } }),
     );
     await page.route('**/api/reservations/availability**', (route) => {
       availabilityRequests.push(route.request().url());
+      const query = new URL(route.request().url()).searchParams;
+      const time = query.get('locationId') === secondLocation.id ? '15:00' : '14:00';
       return route.fulfill({
-        json: { success: true, data: { slots: [{ time: '14:00', available: true }] } },
+        json: { success: true, data: { slots: [{ time, available: true }] } },
       });
+    });
+    await page.route('**/api/reservations', async (route) => {
+      if (route.request().method() === 'POST') postCount += 1;
+      await route.fallback();
     });
 
     await page.goto('/reservations');
@@ -109,20 +112,24 @@ test.describe('UC-S3-01 Exception Flows', () => {
 
     // Wait for first availability request
     await expect(page.getByRole('button', { name: '14:00', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '14:00', exact: true }).click();
+    await expect(page.getByRole('button', { name: '14:00', exact: true })).toHaveClass(/bg-primary-600/);
     const firstCount = availabilityRequests.length;
 
     // Change location — should trigger a new availability request
-    await page.getByLabel('Location').selectOption(secondLocation.id);
-
-    // Wait for second availability request
-    await page.waitForResponse((response) =>
+    const changedLocationResponse = page.waitForResponse((response) =>
       response.url().includes('/api/reservations/availability') &&
       new URL(response.url()).searchParams.get('locationId') === secondLocation.id,
     );
+    await page.getByLabel('Location').selectOption(secondLocation.id);
+    await changedLocationResponse;
 
     expect(availabilityRequests.length).toBeGreaterThan(firstCount);
     const lastUrl = new URL(availabilityRequests[availabilityRequests.length - 1]);
     expect(lastUrl.searchParams.get('locationId')).toBe(secondLocation.id);
+    await expect(page.getByRole('button', { name: '15:00', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '14:00', exact: true })).not.toBeVisible();
+    expect(postCount).toBe(0);
   });
 });
 
@@ -148,6 +155,7 @@ test.describe('UC-S3-02 Exception Flows', () => {
   });
 
   test('E3 — Non-existent reservation shows error on detail page', async ({ page }) => {
+    let mutationCount = 0;
     const staff = {
       id: 'test-staff',
       email: 'staff@example.com',
@@ -173,27 +181,21 @@ test.describe('UC-S3-02 Exception Flows', () => {
           json: { success: false, error: 'Reservation not found' },
         });
       }
+      mutationCount += 1;
       return route.fallback();
     });
 
     await page.goto(ADMIN + '/reservations/non-existent-id');
 
     // Should show an error or fallback, not a valid detail page
-    const errorText = page.getByText(/not found|error|no reservation/i);
+    const errorText = page.getByText(/failed to load reservation|not found|error|no reservation/i);
     const backLink = page.getByRole('link', { name: /back|reservations/i });
 
     // At least one of these indicators should appear
-    const hasError = await errorText.first().isVisible({ timeout: 10000 }).catch(() => false) ||
-      await backLink.first().isVisible({ timeout: 5000 }).catch(() => false);
-
-    // We also verify that the detail heading does NOT show valid data
-    const detailHeading = page.getByRole('heading', { name: 'Reservation Details' });
-    // If the page renders the heading but shows error content, that's acceptable
-    // The key assertion is that no valid customer data is shown
-    if (!hasError) {
-      // If no explicit error, verify the page at least loaded without crashing
-      await expect(page.locator('body')).toBeVisible();
-    }
+    await expect(errorText.first()).toHaveText('Failed to load reservation', { timeout: 10000 });
+    await expect(page.getByText('Test Customer', { exact: true })).not.toBeVisible();
+    await expect(backLink.first()).toBeVisible();
+    expect(mutationCount).toBe(0);
   });
 
   test('E4 — Invalid PATCH payload is rejected by the API', async ({ page }) => {
@@ -251,13 +253,16 @@ test.describe('UC-S3-02 Exception Flows', () => {
 
     // Click a status action button
     const confirmButton = page.getByRole('button', { name: /Set status to CONFIRMED/ });
-    if (await confirmButton.isVisible()) {
-      await confirmButton.click();
-      // The UI should show the error, not update to CONFIRMED
-      // Wait for the API response
-      await page.waitForTimeout(1000);
-      // The status should remain PENDING or show an error
-    }
+    await expect(confirmButton).toBeVisible();
+    const patchResponse = page.waitForResponse((response) =>
+      response.url().endsWith('/api/reservations/res-test-1') && response.request().method() === 'PATCH',
+    );
+    await confirmButton.click();
+    const response = await patchResponse;
+    expect(response.status()).toBe(400);
+    await expect(page.getByText('Invalid status value', { exact: true })).toBeVisible();
+    expect(mockReservation.status).toBe('PENDING');
+    await expect(page.getByRole('heading', { name: 'Reservation Details' })).not.toBeVisible();
   });
 });
 
@@ -289,12 +294,12 @@ test.describe('UC-S3-01 Additional Alternative Flows', () => {
 
     // Change date to trigger new availability request
     const date2 = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    await page.getByLabel('Date').fill(date2);
-
-    await page.waitForResponse((response) =>
+    const changedDateResponse = page.waitForResponse((response) =>
       response.url().includes('/api/reservations/availability') &&
       new URL(response.url()).searchParams.get('date') === date2,
     );
+    await page.getByLabel('Date').fill(date2);
+    await changedDateResponse;
 
     expect(availabilityRequests.length).toBeGreaterThan(count1);
   });

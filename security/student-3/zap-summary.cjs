@@ -4,6 +4,7 @@ const path = require('node:path');
 const ZAP = process.env.STUDENT3_ZAP_API || 'http://127.0.0.1:8080';
 const projectRoot = path.resolve(__dirname, '../..');
 const reportPath = path.join(projectRoot, 'reports', 'student-3', 'security', 'zap-passive.json');
+const workflowEvidencePath = path.join(projectRoot, 'reports', 'student-3', 'evidence', 'security', 'zap-workflows-raw.json');
 const componentsByPort = new Map([
   ['3000', 'API'],
   ['5173', 'Admin'],
@@ -24,14 +25,38 @@ async function getJson(endpoint) {
 }
 
 async function main() {
-  const [versionResult, queueResult, alertResult] = await Promise.all([
+  const [versionResult, queueResult, alertResult, messagesResult] = await Promise.all([
     getJson('/JSON/core/view/version/'),
     getJson('/JSON/pscan/view/recordsToScan/'),
     getJson('/JSON/core/view/alerts/'),
+    getJson('/JSON/core/view/messages/?start=0&count=10000'),
   ]);
   const queuedRecords = Number(queueResult.recordsToScan);
   if (!Number.isFinite(queuedRecords) || queuedRecords !== 0) {
     throw new Error(`Passive scanner still has ${queueResult.recordsToScan} records queued`);
+  }
+
+  const traffic = { customerReservation: [], staffReservationManagement: [] };
+  const methods = new Map();
+  for (const message of messagesResult.messages || []) {
+    const requestLine = String(message.requestHeader || '').split(/\r?\n/, 1)[0];
+    const match = requestLine.match(/^(GET|POST|PATCH|DELETE|PUT)\s+(\S+)\s+HTTP\//);
+    if (!match) continue;
+    let url;
+    try { url = new URL(match[2]); } catch { continue; }
+    if (!['3000', '5173', '5174'].includes(url.port)) continue;
+    const route = url.pathname;
+    const isReservation = route === '/api/reservations' || /^\/api\/reservations\//.test(route);
+    if (url.port === '5174' && isReservation) traffic.customerReservation.push({ method: match[1], path: route });
+    if (url.port === '5173' && isReservation) traffic.staffReservationManagement.push({ method: match[1], path: route });
+    const key = `${url.port}:${match[1]}:${route}`;
+    methods.set(key, (methods.get(key) || 0) + 1);
+  }
+  const customerPost = traffic.customerReservation.some((item) => item.method === 'POST' && item.path === '/api/reservations');
+  const staffRead = traffic.staffReservationManagement.some((item) => item.method === 'GET');
+  const staffUpdate = traffic.staffReservationManagement.some((item) => item.method === 'PATCH');
+  if (!customerPost || !staffRead || !staffUpdate) {
+    throw new Error(`ZAP session does not contain both Playwright workflows: customer POST=${customerPost}, staff GET=${staffRead}, staff PATCH=${staffUpdate}`);
   }
 
   const groups = new Map();
@@ -75,7 +100,11 @@ async function main() {
     tool: { name: 'OWASP ZAP', version: versionResult.version },
     mode: 'Passive only; no active scan was run.',
     scope: ['local API on port 3000', 'local admin UI on port 5173', 'local storefront on port 5174'],
-    workflows: ['customer reservation creation', 'staff reservation confirmation', 'keyboard navigation'],
+    workflows: ['customer reservation creation', 'staff reservation confirmation'],
+    workflowTraffic: {
+      customerReservation: { observedRequests: traffic.customerReservation.length, methods: [...new Set(traffic.customerReservation.map((item) => item.method))].sort(), creationPostObserved: customerPost },
+      staffReservationManagement: { observedRequests: traffic.staffReservationManagement.length, methods: [...new Set(traffic.staffReservationManagement.map((item) => item.method))].sort(), listReadObserved: staffRead, updatePatchObserved: staffUpdate },
+    },
     passiveQueueAtCapture: queuedRecords,
     totalRawAlerts: alertResult.alerts.length,
     distinctFindings: findings.length,
@@ -85,6 +114,23 @@ async function main() {
 
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+  const rawWorkflowReport = {
+    generatedAt: report.generatedAt,
+    tool: report.tool,
+    mode: report.mode,
+    scope: report.scope,
+    workflowTraffic: traffic,
+    passiveQueueAtCapture: queuedRecords,
+    rawAlertCount: alertResult.alerts.length,
+    rawAlerts: alertResult.alerts.map(({ evidence, url, ...alert }) => ({
+      ...alert,
+      url: (() => { const parsed = new URL(url); return `${parsed.origin}${sanitizePath(parsed.pathname)}`; })(),
+      evidence: evidence ? '[redacted; raw ZAP finding metadata retained without request-derived values]' : evidence,
+    })),
+    redactions: ['Request headers and bodies are not exported; this prevents synthetic bearer credentials from being retained.', 'Alert URL query strings and request-derived evidence values are redacted.'],
+  };
+  fs.mkdirSync(path.dirname(workflowEvidencePath), { recursive: true });
+  fs.writeFileSync(workflowEvidencePath, `${JSON.stringify(rawWorkflowReport, null, 2)}\n`);
   console.log(`Saved ${report.totalRawAlerts} passive alerts across ${findings.length} finding groups to ${reportPath}`);
 }
 
