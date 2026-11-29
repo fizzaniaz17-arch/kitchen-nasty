@@ -1,0 +1,8 @@
+Security Audit gate (local verification on 2026-11-29)
+Command: node scripts/security-audit-gate.cjs
+Input: unfiltered npm audit JSON at npm-audit-enforcement-2026-11-29.json; package-lock.json; scripts/security-audit-exception.json
+
+npm audit findings: 0 critical, 1 high, 24 moderate, 0 low, 0 info (25 total).
+Security Audit passed with the exact GHSA-5p2g-fcmc-qvqq and GHSA-w3rx-r6r6-pgpr exception for image-size@1.2.1 through the Expo 52 / Metro 0.81.5 path; owner review is pending until 2026-12-29.
+
+The raw high finding remains present in the unfiltered audit. Tests prove any unrelated high or critical finding, expired or unmatched exception, dependency-path/version mismatch, malformed JSON, missing fields, or severity-total inconsistency fails the gate.

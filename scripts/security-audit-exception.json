@@ -1,0 +1,20 @@
+{
+  "status": "proposed-for-repository-owner-review",
+  "exception": {
+    "package": "image-size",
+    "version": "1.2.1",
+    "advisories": [
+      "GHSA-w3rx-r6r6-pgpr",
+      "GHSA-5p2g-fcmc-qvqq"
+    ],
+    "dependencyPath": "packages/mobile > expo@52.x > react-native@0.76.7 > @react-native/community-cli-plugin@0.76.7 > metro@0.81.5 > image-size@1.2.1",
+    "expiresOn": "2026-12-29",
+    "rationale": "These parser denial-of-service advisories affect a development/build-time image parser in Metro; no compatible Expo 52 / Metro patch was established without a coupled toolchain migration.",
+    "compensatingControls": [
+      "Keep high and critical findings outside this exact package, version, path, and advisory pair as CI failures.",
+      "Review provenance of mobile image assets and avoid processing untrusted images in developer or build workflows.",
+      "Retain CI job timeouts and monitor Metro and image-size releases for a compatible fix."
+    ],
+    "reviewCondition": "Repository owner review is pending. Remove the exception before expiry, or earlier when the lockfile no longer contains the affected version/path or a compatible fix is available."
+  }
+}

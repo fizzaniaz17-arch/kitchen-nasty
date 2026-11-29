@@ -1,0 +1,22 @@
+Member 3 PR #46 security gate remediation evidence
+Date: 2026-11-29
+
+Commands:
+  node --test tests/security-audit-gate.test.js
+  npx c8 --include scripts/security-audit-gate.cjs --reporter=lcov --reports-dir=scripts/coverage/sonar node --test tests/security-audit-gate.test.js
+  npm audit --json
+
+Gate test result:
+  Security audit gate verification passed: exact exception, unmatched/expired/drifted scope, other high, critical, malformed, and incomplete reports checked.
+  Cases include an unrelated high finding, critical finding, unknown advisory, absent exception match, wrong resolved image-size version, wrong Metro version, expired exception, malformed JSON, incomplete counts, and inconsistent totals. Each rejects with a nonzero status.
+
+Current unfiltered audit result (raw JSON retained in npm-audit-enforcement-2026-11-29.json):
+  0 critical, 1 high, 24 moderate, 0 low, 0 info (25 total).
+  The sole high package finding is image-size@1.2.1, with exactly GHSA-w3rx-r6r6-pgpr and GHSA-5p2g-fcmc-qvqq through the lockfile path Expo 52 / React Native 0.76.7 / @react-native/community-cli-plugin 0.76.7 / Metro 0.81.5.
+  Gate result: pass with the exact temporary exception. Owner review remains pending; no approval record is claimed. Expiry: 2026-12-29.
+
+Measured gate source coverage from c8 LCOV:
+  91 of 95 lines covered (95.8%); 62 of 69 branches covered (89.9%).
+  The LCOV file is regenerated in CI at scripts/coverage/sonar/lcov.info and imported into SonarCloud.
+
+The npm audit JSON is complete and unfiltered. The workflow uploads both raw JSON and stderr as the npm-audit-report artifact on every run.

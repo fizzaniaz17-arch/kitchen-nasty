@@ -23,7 +23,8 @@ target was scanned.
 | Storefront | Vitest with coverage | Passed: 18 tests across 3 files; output: `evidence/tests/storefront-mobile-menu-unit.txt` |
 | Storefront production build | TypeScript and Vite | Passed locally after shared mobile-header controls extraction; latest GitHub CI workspace build also passed |
 | Storefront navigation | Playwright, single worker, isolated DB | Passed: 6/6, including heading hierarchy and keyboard menu; outputs: `evidence/tests/playwright-navigation-rerun.txt` and `evidence/tests/storefront-mobile-menu-e2e.txt` |
-| Full Playwright E2E | Playwright, single worker, isolated DB | Local run: 142 executed, 138 passed and 4 existing Member 1 reservation tests failed; latest GitHub CI run 45794682485 passed 142/142 |
+| Full Playwright E2E (historical) | Playwright, single worker, isolated DB | Historical local run: 142 executed, 138 passed and 4 existing Member 1 reservation tests failed; GitHub run 45794682485 passed 142/142. Later general hosted runs: PR #44 166/166 (2026-11-28), PR #45 165/165 (2026-11-29). Counts vary by commit. |
+| Focused Member 3 Playwright | `npx playwright test --project=student-3` | Passed 23/23 on 2026-11-29; log: `evidence/tests/member3-final-playwright-2026-11-29.txt` |
 | Targeted security/navigation browser tests | Playwright, single worker (2026-11-26) | Passed: 9/9 response-header, navigation, and social-auth callback checks |
 | Accessibility | Lighthouse and axe-core | Lighthouse 98/100 to 100/100; axe violations 1 moderate to 0 |
 | Performance | k6 against local `/api/health` | Four runs completed; 0% failed requests; raw summaries retained |
@@ -33,11 +34,12 @@ target was scanned.
 | Mobile Android export | Expo bundle export | Passed; output: `evidence/tests/mobile-android-export-rerun.txt` |
 | Mobile iOS export | Expo bundle export | Passed; output: `evidence/tests/mobile-ios-export-rerun.txt` |
 | Workspace production build | Shared, server, admin, storefront | Passed; admin emitted a 904 kB minified-chunk warning; output: `evidence/tests/workspace-build-rerun.txt` |
-| Full npm audit (2026-11-26) | All workspaces | 23 findings: 0 critical, 1 high, 22 moderate |
+| Full npm audit (2026-11-26 historical) | All workspaces | 23 findings: 0 critical, 1 high, 22 moderate |
+| Full npm audit (2026-11-29) | All workspaces | 25 findings: 0 critical, 1 high, 24 moderate; exact image-size exception passes gate pending owner review. Raw JSON: `security/npm-audit-enforcement-2026-11-29.json` |
 | Production npm audit (2026-11-26) | All production dependencies | 21 findings: 0 critical, 1 high, 20 moderate |
 | Server production audit (2026-11-26) | Server workspace | 0 findings |
 | SonarCloud Quality Gate | Pull request #17, workflow run 45794682540 | Passed: new-code coverage 96.9% (80% minimum), duplicated-line density 0.0% (3% maximum), and 100% of security hotspots reviewed |
-| GitHub Actions CI | Branch `hamza-student3-main-sync`, workflow run 45794682485 | Passed: E2E 142/142, server integration and unit tests, security audit, lint/type checks, and workspace builds |
+| GitHub Actions CI (historical) | Branch `hamza-student3-main-sync`, run 45794682485 | Passed: E2E 142/142, server integration and unit tests, security audit, lint/type checks, and workspace builds. Newer PR #44/#45 E2E totals are recorded above. |
 | Mobile Builds CI | Workflow run 45794682552 | Passed |
 
 Test output and machine-readable audit evidence are retained under

@@ -106,7 +106,7 @@ describe('Location API - Integration Tests', () => {
       const res = await request(app).get('/api/locations');
 
       expect(res.status).toBe(500);
-      expect(res.body).toEqual({ success: false, error: 'Database unavailable' });
+      expect(res.body).toEqual({ success: false, error: 'Internal Server Error' });
     });
   });
 

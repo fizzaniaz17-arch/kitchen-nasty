@@ -1,0 +1,20 @@
+
+Running 5 tests using 1 worker
+
+playwright.cmd : (node:18908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:600
++ ... R='1'; $out=& .\node_modules\.bin\playwright.cmd test --project=stude ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18908) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [student-3] › e2e\student-3\security-rbac.spec.ts:40:7 › Student 3 Defensive Security — Live RBAC Enforcement › 1. Unauthenticated user is denied access to admin reservation list (401) and UI shows login form (1.9s)
+  ok 2 [student-3] › e2e\student-3\security-rbac.spec.ts:51:7 › Student 3 Defensive Security — Live RBAC Enforcement › 2. Staff role is allowed to list reservations (200) and view them in Admin UI (2.2s)
+  ok 3 [student-3] › e2e\student-3\security-rbac.spec.ts:66:7 › Student 3 Defensive Security — Live RBAC Enforcement › 3. Customer role is denied staff-only reservation list (403) (37ms)
+  ok 4 [student-3] › e2e\student-3\security-rbac.spec.ts:73:7 › Student 3 Defensive Security — Live RBAC Enforcement › 4. Customer role is denied admin-only reservation update and delete (403) (100ms)
+  ok 5 [student-3] › e2e\student-3\security-rbac.spec.ts:103:7 › Student 3 Defensive Security — Live RBAC Enforcement › 5. Customer role is allowed to read their own reservations (200) (56ms)
+
+  5 passed (27.7s)

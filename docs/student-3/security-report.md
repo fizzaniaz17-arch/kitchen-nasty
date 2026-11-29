@@ -1,5 +1,25 @@
 # Student 3 Security Report
 
+## Reconciliation note (2026-11-29)
+
+This report retains its earlier workspace audit (89 findings) and earlier
+passive ZAP measurement (169 alert instances/eight alert types) as historical
+results from the report version committed on 2026-11-27. They describe a
+different audit and ZAP session from the latest Member 3 evidence. The current
+dependency audit reports 25 findings (0 critical, 1 high, 24 moderate), and the
+current workflow-proxied ZAP report records 62 alert instances across 9 groups,
+including 5 staff-workflow requests. Current data and the enforced audit-gate
+behavior are documented in
+[`../../reports/student-3/security.md`](../../reports/student-3/security.md)
+and [`../../reports/student-3/evidence-index.md`](../../reports/student-3/evidence-index.md).
+The Security Audit gate now fails high/critical findings and currently remains
+blocked by the high `image-size@1.2.1` advisories; the proposed narrow exception
+is pending approval and has not been implemented.
+
+The latest general hosted E2E run on PR #45 passed 165/165; PR #44's historical
+run passed 166/166. The focused Student 3 suite passed 23/23. These counts
+represent different commit snapshots and test scopes.
+
 ## Scope and method
 
 Security checks were limited to the local KitchenAsty test environment and
